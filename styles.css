@@ -497,15 +497,30 @@ body[data-theme="swiss"] .echo-stack { display: block; }
   overflow: hidden;
   transition: transform 300ms var(--ease);
 }
+.hero-blob-svg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 body[data-theme="naturalism"] .hero-focus-card {
-  border-radius: 42px 58px 34px 52px / 38px 44px 48px 34px;
-  padding: 44px 38px;
-  background:
-    radial-gradient(circle at 75% 20%, rgba(212, 242, 104, 0.2), transparent 50%),
-    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.25), transparent 55%),
-    var(--surface);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  min-height: 290px;
+  padding: 46px 40px 58px;
+  overflow: visible;
+}
+body[data-theme="naturalism"] .hero-focus-card .hero-blob-svg {
+  display: block;
 }
 body[data-theme="naturalism"] .hero-focus-card .hero-focus-inner {
+  position: relative;
+  z-index: 1;
   transition: opacity 350ms var(--ease), transform 350ms var(--ease);
 }
 .hero-focus-inner.is-fading {
@@ -528,13 +543,13 @@ body[data-theme="synapse"] .hero-focus-card {
 
 .floating-sticky {
   position: absolute;
-  top: 26px;
-  right: 30px;
+  top: 52px;
+  right: 46px;
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 12px;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 9999px;
   transform: rotate(0deg);
   transition: transform 300ms var(--ease), background-color 300ms var(--ease);
@@ -565,14 +580,15 @@ body[data-theme="swiss"] .focus-big-num { font-weight: 700; }
 .catalog-label {
   display: none;
   position: absolute;
-  bottom: 16px;
-  left: 18px;
+  bottom: 24px;
+  left: 34px;
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   text-align: left;
+  z-index: 2;
 }
 body[data-theme="naturalism"] .catalog-label { display: block; }
 .catalog-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 10px; color: var(--fg-muted); }

@@ -108,8 +108,23 @@
         </div>
       </div>
 
-      <!-- Hero Focus Visual (Arch in Naturalism, Sharp Card in Swiss, Glass Card in Synapse) -->
+      <!-- Hero Focus Visual (Organic Curved SVG Shape in Naturalism, Sharp in Swiss, Glass in Synapse) -->
       <aside class="hero-focus-card" id="focus-summary-card" aria-label="Selected Area AQI">
+        <svg class="hero-blob-svg" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="blobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a2232" />
+              <stop offset="55%" stop-color="#1C1917" />
+              <stop offset="100%" stop-color="#2b3019" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 16,138 C 16,102 44,96 92,96 L 152,96 C 194,96 202,22 252,18 L 538,14 C 574,14 588,36 588,72 L 588,92 C 588,128 560,136 516,136 L 468,136 C 424,136 420,218 372,224 L 310,224 C 272,224 268,266 220,266 L 58,266 C 28,266 16,246 16,214 Z"
+            fill="url(#blobGrad)"
+            stroke="rgba(255,255,255,0.22)"
+            stroke-width="1.6"
+          />
+        </svg>
         <span id="hero-sticky-badge" class="floating-sticky">--</span>
         <div class="hero-focus-inner">
           <div id="hero-pm-place" class="focus-place">ปทุมวัน (สยาม)</div>
