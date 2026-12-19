@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ &amp; สมัครสมาชิก | AERO-TH PM 2.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .auth-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 24px 48px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 36px;
+      background: rgba(10, 10, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 0 36px -14px rgba(139, 92, 246, 0.45);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .auth-title {
+      font-family: 'Instrument Serif', 'Noto Sans Thai', serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-snappy);
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: #030303;
+      font-weight: 600;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-form.hidden {
+      display: none;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      background: rgba(3, 3, 3, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.25s var(--ease-snappy);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--accent-violet);
+    }
+
+    .auth-submit {
+      margin-top: 8px;
+      width: 100%;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .auth-submit .shiny-btn-inner {
+      width: 100%;
+      text-align: center;
+    }
+
+    .auth-feedback {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .auth-feedback.show {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .auth-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
+  <!-- Fixed Navigation Pill -->
+  <header class="nav-pill-wrapper">
+    <nav class="nav-pill" aria-label="เมนูหลัก">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">AERO-TH</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#charts">กราฟค่าฝุ่น</a>
+        <a href="../index.html#features">ผู้ใช้งาน</a>
+        <a href="../index.html#database">Database &amp; API</a>
+      </div>
+      <a href="../index.html" class="nav-cta">กลับหน้าแรก</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-label="เข้าสู่ระบบและสมัครสมาชิก">
+      <div class="auth-header">
+        <span class="section-kicker">หน้า 1 • ระบบบัญชีผู้ใช้งาน</span>
+        <h1 class="auth-title">เข้าสู่ระบบ AERO-TH</h1>
+        <p class="auth-subtitle">
+          จัดการพิกัดพื้นที่รับแจ้งเตือนค่าฝุ่น PM 2.5 เชื่อมต่อ Supabase Auth
+        </p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">
+          เข้าสู่ระบบ (Login)
+        </button>
+        <button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">
+          สมัครสมาชิก (Sign Up)
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="field-group">
+          <label for="login-email">อีเมล</label>
+          <input type="email" id="login-email" placeholder="name@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="login-password">รหัสผ่าน</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="shiny-btn auth-submit">
+          <span class="shiny-btn-inner">เข้าสู่ระบบ</span>
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" class="auth-form hidden">
+        <div class="field-group">
+          <label for="signup-name">ชื่อ-นามสกุล</label>
+          <input type="text" id="signup-name" placeholder="เช่น เสฎฐวุฒิ ใจดี" required />
+        </div>
+        <div class="field-group">
+          <label for="signup-email">อีเมล</label>
+          <input type="email" id="signup-email" placeholder="name@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="signup-password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+          <input type="password" id="signup-password" minlength="6" placeholder="••••••••" required />
+        </div>
+        <div class="field-group">
+          <label for="signup-address">ที่อยู่ / พื้นที่ที่ต้องการติดตามค่าฝุ่น</label>
+          <input type="text" id="signup-address" placeholder="เช่น เขตปทุมวัน กรุงเทพมหานคร" required />
+        </div>
+        <div class="field-group">
+          <label for="signup-region">ภูมิภาคหลัก</label>
+          <select id="signup-region">
+            <option value="กรุงเทพฯ และปริมณฑล">กรุงเทพฯ และปริมณฑล</option>
+            <option value="ภาคเหนือ">ภาคเหนือ</option>
+            <option value="ภาคตะวันออกเฉียงเหนือ">ภาคตะวันออกเฉียงเหนือ</option>
+            <option value="ภาคตะวันออก">ภาคตะวันออก</option>
+            <option value="ภาคใต้">ภาคใต้</option>
+          </select>
+        </div>
+        <button type="submit" class="shiny-btn auth-submit">
+          <span class="shiny-btn-inner">สมัครสมาชิก &amp; บันทึกพิกัด</span>
+        </button>
+      </form>
+
+      <div id="auth-feedback" class="auth-feedback" role="status"></div>
+
+      <p class="auth-note">
+        โฟลเดอร์ <code>login/</code> เตรียมพร้อมสำหรับการเชื่อมต่อ Supabase Auth &amp; ตาราง <code>customer_locations</code>
+      </p>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
