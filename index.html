@@ -7,7 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -204,34 +207,45 @@
           </div>
         </div>
 
-        <!-- Panel 2: Showcase Grid (3:4 Cards with Y-offset) -->
+        <!-- Panel 2: Interactive City Map + Showcase Grid (3:4 Cards with Y-offset) -->
         <div id="panel-showcase" class="folder-panel hidden" role="tabpanel">
+          <div class="map-section-wrap">
+            <div class="map-header-row">
+              <div>
+                <h3 class="map-title">แผนที่จุดตรวจวัดรายเมือง (ประเทศไทย)</h3>
+                <p class="chart-sub">คลิกที่หมุดบนแผนที่หรือการ์ดเมืองด้านล่าง เพื่อดูพิกัดและค่า PM 2.5 ประจำเมืองนั้นทันที</p>
+              </div>
+              <span id="map-active-badge" class="btn-lime" style="font-size: 13px; padding: 8px 16px;">กำลังโฟกัส: กรุงเทพมหานคร</span>
+            </div>
+            <div id="pm25-map" class="pm25-map" aria-label="แผนที่จุดตรวจวัดค่าฝุ่น PM 2.5 ประเทศไทย"></div>
+          </div>
+
           <div class="showcase-grid">
-            <article class="showcase-card showcase-bg-1">
+            <article class="showcase-card showcase-bg-1" data-city-card="bangkok" tabindex="0" role="button">
               <div class="catalog-label" style="top: 20px; bottom: auto;">
                 <div class="catalog-top font-mono"><span>FIG. 2A</span><span class="status-dot"></span></div>
                 <div class="catalog-sub">13.7563° N, 100.5018° E</div>
               </div>
               <h3 class="showcase-title">กรุงเทพฯ &amp; ปริมณฑล</h3>
-              <p class="showcase-desc">ค่าเฉลี่ยตัวอย่าง 38.4 µg/m³ • ปานกลาง</p>
+              <p class="showcase-desc">38.4 µg/m³ • เริ่มมีผลกระทบ (เกณฑ์กรมควบคุมมลพิษ)</p>
             </article>
 
-            <article class="showcase-card showcase-bg-2 offset-card">
+            <article class="showcase-card showcase-bg-2 offset-card" data-city-card="chiangmai" tabindex="0" role="button">
               <div class="catalog-label" style="top: 20px; bottom: auto;">
                 <div class="catalog-top font-mono"><span>FIG. 2B</span><span class="status-dot"></span></div>
                 <div class="catalog-sub">18.7883° N, 98.9853° E</div>
               </div>
               <h3 class="showcase-title">ภาคเหนือ (เชียงใหม่)</h3>
-              <p class="showcase-desc">ค่าเฉลี่ยตัวอย่าง 54.2 µg/m³ • เริ่มมีผลกระทบ</p>
+              <p class="showcase-desc">54.2 µg/m³ • เริ่มมีผลกระทบ (ควรสวม N95)</p>
             </article>
 
-            <article class="showcase-card showcase-bg-3">
+            <article class="showcase-card showcase-bg-3" data-city-card="phuket" tabindex="0" role="button">
               <div class="catalog-label" style="top: 20px; bottom: auto;">
                 <div class="catalog-top font-mono"><span>FIG. 2C</span><span class="status-dot"></span></div>
                 <div class="catalog-sub">7.8804° N, 98.3923° E</div>
               </div>
               <h3 class="showcase-title">ภาคใต้ (ภูเก็ต)</h3>
-              <p class="showcase-desc">ค่าเฉลี่ยตัวอย่าง 16.5 µg/m³ • ดีมาก</p>
+              <p class="showcase-desc">16.5 µg/m³ • คุณภาพอากาศดี</p>
             </article>
           </div>
         </div>
