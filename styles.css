@@ -194,14 +194,15 @@ body[data-theme="synapse"] .nav-bar {
   font-size: 16px;
   white-space: nowrap;
 }
-.logo-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 9999px;
-  background: var(--accent);
+.brand-logo-svg {
+  flex-shrink: 0;
+  color: var(--fg);
 }
-body[data-theme="synapse"] .logo-dot {
-  background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+.brand-logo-dot {
+  fill: var(--accent);
+}
+body[data-theme="synapse"] .brand-logo-dot {
+  fill: #06B6D4;
 }
 
 .nav-pill {
@@ -342,10 +343,18 @@ body[data-theme="swiss"] .hero-section {
   grid-template-columns: 1fr;
   text-align: center;
   justify-items: center;
-  padding: 56px 0 40px;
+  gap: 28px;
+  padding: 48px 0 40px;
+}
+body[data-theme="swiss"] .hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 body[data-theme="swiss"] .hero-title { display: none; }
-body[data-theme="swiss"] .hero-cta-row { justify-content: center; }
+body[data-theme="swiss"] .kicker-badge { margin-bottom: 18px; }
+body[data-theme="swiss"] .hero-cta-row { justify-content: center; margin-top: 8px; }
 
 /* Synapse Theme: Centered Shimmer Hero */
 body[data-theme="synapse"] .hero-section {
@@ -399,14 +408,16 @@ body[data-theme="synapse"] .hero-accent-word {
   position: relative;
   font-family: 'Clash Display', 'IBM Plex Sans Thai', sans-serif;
   font-weight: 700;
-  font-size: clamp(4rem, 11vw, 8.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  margin: 8px 0 28px;
+  font-size: clamp(3.6rem, 10vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 14px 0 28px;
+  padding-left: 0.16em;
+  padding-top: 0.14em;
 }
-body[data-theme="swiss"] .echo-stack { display: inline-block; }
+body[data-theme="swiss"] .echo-stack { display: block; }
 .echo-main { position: relative; color: #111111; z-index: 5; }
-.echo-layer { position: absolute; top: 0; left: 0; pointer-events: none; }
+.echo-layer { position: absolute; top: 0.14em; left: 0.16em; pointer-events: none; }
 .echo-1 { color: #bfbfbf; transform: translate(-0.04em, -0.04em); z-index: 4; }
 .echo-2 { color: #c9c9c9; transform: translate(-0.08em, -0.08em); z-index: 3; }
 .echo-3 { color: #d1d1d1; transform: translate(-0.12em, -0.12em); z-index: 2; }
@@ -458,14 +469,14 @@ body[data-theme="swiss"] .echo-stack { display: inline-block; }
 }
 .btn-outline-sm:hover { border-color: var(--accent); }
 
-/* Hero Focus Card — Arch (Naturalism) vs Sharp (Swiss) vs Glass (Synapse) */
+/* Hero Focus Card — Rounded Rectangle (Naturalism) vs Sharp (Swiss) vs Glass (Synapse) */
 .hero-focus-card {
   position: relative;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 10rem 10rem 24px 24px;
-  min-height: 290px;
+  border-radius: 28px;
+  min-height: 280px;
   padding: 36px 28px;
   display: flex;
   flex-direction: column;
@@ -497,16 +508,17 @@ body[data-theme="synapse"] .hero-focus-card {
 
 .floating-sticky {
   position: absolute;
-  top: 22px;
-  right: 26px;
+  top: 20px;
+  right: 20px;
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 12px;
   font-weight: 700;
   padding: 6px 14px;
   border-radius: 10px;
-  transform: rotate(5deg);
+  transform: rotate(3deg);
   transition: transform 300ms var(--ease);
+  white-space: nowrap;
 }
 .hero-focus-card:hover .floating-sticky { transform: rotate(0deg) scale(1.04); }
 body[data-theme="swiss"] .floating-sticky,

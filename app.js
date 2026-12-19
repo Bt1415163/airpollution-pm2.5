@@ -5,7 +5,7 @@
 
 const I18N = {
   th: {
-    brand: 'PM 2.5',
+    brand: 'LomThai',
     nav_map: 'แผนที่',
     nav_rank: 'อันดับ',
     nav_chart: 'กราฟ',
@@ -61,7 +61,7 @@ const I18N = {
     not_found: 'ไม่พบพื้นที่'
   },
   en: {
-    brand: 'PM 2.5',
+    brand: 'LomThai',
     nav_map: 'Map',
     nav_rank: 'Rankings',
     nav_chart: 'Charts',
@@ -650,11 +650,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const match = DISTRICTS.find((d) => d.name.toLowerCase().includes(q) || d.enName.toLowerCase().includes(q) || d.province.toLowerCase().includes(q));
       if (match) { document.getElementById('search-dropdown').classList.add('hidden'); switchFolderTab('map'); selectDistrict(match.key, true, 12); }
     }
-  });
-  document.getElementById('search-btn')?.addEventListener('click', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    const match = DISTRICTS.find((d) => d.name.toLowerCase().includes(q) || d.enName.toLowerCase().includes(q) || d.province.toLowerCase().includes(q));
-    if (match) { document.getElementById('search-dropdown').classList.add('hidden'); switchFolderTab('map'); selectDistrict(match.key, true, 12); }
   });
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.search-field')) document.getElementById('search-dropdown')?.classList.add('hidden');
