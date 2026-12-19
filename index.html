@@ -180,15 +180,16 @@
             </div>
 
             <div class="region-pills" role="group" aria-label="เลือกจังหวัดหรือภูมิภาค">
-              <button type="button" class="region-pill active" data-region="all" aria-pressed="true">ทุกจังหวัด (17 เขต)</button>
-              <button type="button" class="region-pill" data-region="bangkok" aria-pressed="false">กรุงเทพฯ</button>
-              <button type="button" class="region-pill" data-region="chiangmai" aria-pressed="false">เชียงใหม่</button>
-              <button type="button" class="region-pill" data-region="khonkaen" aria-pressed="false">ขอนแก่น</button>
-              <button type="button" class="region-pill" data-region="chonburi" aria-pressed="false">ชลบุรี</button>
-              <button type="button" class="region-pill" data-region="phuket" aria-pressed="false">ภูเก็ต</button>
+              <button type="button" class="region-pill active" data-region="all" aria-pressed="true">ทุกจังหวัด (37 พื้นที่)</button>
+              <button type="button" class="region-pill" data-region="bangkok" aria-pressed="false">กรุงเทพฯ &amp; ปริมณฑล</button>
+              <button type="button" class="region-pill" data-region="central" aria-pressed="false">ภาคกลาง</button>
+              <button type="button" class="region-pill" data-region="chiangmai" aria-pressed="false">ภาคเหนือ</button>
+              <button type="button" class="region-pill" data-region="khonkaen" aria-pressed="false">ภาคอีสาน</button>
+              <button type="button" class="region-pill" data-region="chonburi" aria-pressed="false">ภาคตะวันออก</button>
+              <button type="button" class="region-pill" data-region="phuket" aria-pressed="false">ภาคใต้</button>
             </div>
           </div>
-          <p id="search-result-meta" class="chart-sub">กำลังแสดง: เขตปทุมวัน (สยาม), กรุงเทพมหานคร • ข้อมูลจำลองระดับเขต (อ้างอิงเกณฑ์กรมควบคุมมลพิษ)</p>
+          <p id="search-result-meta" class="chart-sub">กำลังเชื่อมต่อข้อมูลสดแบบเรียลไทม์ (Open-Meteo Air Quality API)...</p>
 
           <!-- Compact Framed Map + Selected District Detail Card -->
           <div class="map-frame-grid">
@@ -249,9 +250,34 @@
             </aside>
           </div>
 
+          <!-- Top 10 Real-Time Rankings (Clean Banking / IQAir Style) -->
+          <div class="rankings-grid">
+            <section class="ranking-card" aria-label="อันดับเมืองที่มีมลพิษสูงสุด">
+              <div class="ranking-header">
+                <div>
+                  <h3 class="ranking-title">อันดับเมืองที่มีมลพิษสูงสุด</h3>
+                  <p class="ranking-sub">จัดอันดับเมืองที่มีค่าฝุ่นมากที่สุดของไทยแบบเรียลไทม์</p>
+                </div>
+                <span class="ranking-live-pill">LIVE</span>
+              </div>
+              <div id="ranking-polluted" class="ranking-list" role="list"></div>
+            </section>
+
+            <section class="ranking-card" aria-label="จัดอันดับเมืองที่สะอาดที่สุด">
+              <div class="ranking-header">
+                <div>
+                  <h3 class="ranking-title">จัดอันดับเมืองที่สะอาดที่สุด</h3>
+                  <p class="ranking-sub">จัดอันดับเมืองที่อากาศสะอาดที่สุดของไทยแบบเรียลไทม์</p>
+                </div>
+                <span class="ranking-live-pill clean">LIVE</span>
+              </div>
+              <div id="ranking-cleanest" class="ranking-list" role="list"></div>
+            </section>
+          </div>
+
           <!-- District Selector Grid -->
           <div class="district-filter-bar">
-            <h3 class="map-title">รายละเอียดรายเขต / อำเภอ (<span id="district-count">17</span> พื้นที่)</h3>
+            <h3 class="map-title">รายละเอียดรายเขต / อำเภอ (<span id="district-count">36</span> พื้นที่)</h3>
             <span class="chart-sub" style="margin-bottom:0;">คลิกที่เขตเพื่อดูรายละเอียดและโฟกัสบนแผนที่</span>
           </div>
           <div id="district-grid" class="district-grid" role="list" aria-label="รายการเขตตรวจวัด PM 2.5"></div>
