@@ -210,56 +210,7 @@ const DISTRICTS = [
   { key: 'hkt-mueang', regionKey: 'phuket', province: 'ภูเก็ต', name: 'เมืองภูเก็ต', enName: 'Phuket City', enProv: 'Phuket', lat: 7.8804, lng: 98.3923, pm25: 11.5, pm10: 20, o3: 65, aqi: 48, temp: 30.2, humidity: 74, wind: 18.4, popular: true },
   { key: 'hkt-kathu', regionKey: 'phuket', province: 'ภูเก็ต', name: 'ป่าตอง', enName: 'Patong', enProv: 'Phuket', lat: 7.9056, lng: 98.3322, pm25: 10.8, pm10: 19, o3: 63, aqi: 45, temp: 29.8, humidity: 76, wind: 19.8 },
   { key: 'ska-hatyai', regionKey: 'phuket', province: 'สงขลา', name: 'หาดใหญ่', enName: 'Hat Yai', enProv: 'Songkhla', lat: 7.0086, lng: 100.4747, pm25: 14.2, pm10: 24, o3: 70, aqi: 55, temp: 30.3, humidity: 74, wind: 14.2, popular: true },
-  { key: 'nst-mueang', regionKey: 'phuket', province: 'นครศรีธรรมราช', name: 'นครศรีธรรมราช', enName: 'Nakhon Si Thammarat', enProv: 'Nakhon Si Thammarat', lat: 8.4304, lng: 99.9631, pm25: 12.6, pm10: 22, o3: 68, aqi: 52, temp: 30.0, humidity: 75, wind: 15.1 },
-  // --- เพิ่มเติมจุดตรวจวัดความละเอียดสูง ครอบคลุม 77 จังหวัดทั่วไทย (100+ จุด) ---
-  { key: 'cri-mueang-ex', regionKey: 'chiangmai', province: 'เชียงราย', name: 'เมืองเชียงราย (2)', enName: 'Chiang Rai 2', enProv: 'Chiang Rai', lat: 19.905, lng: 99.835, pm25: 35.0, pm10: 52, o3: 90, aqi: 98, temp: 28.0, humidity: 50, wind: 4.5 },
-  { key: 'phr-mueang', regionKey: 'chiangmai', province: 'แพร่', name: 'เมืองแพร่', enName: 'Phrae Mueang', enProv: 'Phrae', lat: 18.1446, lng: 100.1402, pm25: 32.1, pm10: 48, o3: 88, aqi: 92, temp: 31.0, humidity: 52, wind: 5.0 },
-  { key: 'nan-mueang', regionKey: 'chiangmai', province: 'น่าน', name: 'เมืองน่าน', enName: 'Nan Mueang', enProv: 'Nan', lat: 18.7756, lng: 100.7730, pm25: 28.5, pm10: 42, o3: 82, aqi: 82, temp: 29.5, humidity: 55, wind: 4.2 },
-  { key: 'pyo-mueang', regionKey: 'chiangmai', province: 'พะเยา', name: 'เมืองพะเยา', enName: 'Phayao Mueang', enProv: 'Phayao', lat: 19.1673, lng: 99.9023, pm25: 33.4, pm10: 49, o3: 89, aqi: 95, temp: 28.8, humidity: 53, wind: 4.8 },
-  { key: 'tak-mueang', regionKey: 'chiangmai', province: 'ตาก', name: 'เมืองตาก', enName: 'Tak Mueang', enProv: 'Tak', lat: 16.8841, lng: 99.1258, pm25: 29.8, pm10: 44, o3: 85, aqi: 86, temp: 33.2, humidity: 48, wind: 6.0 },
-  { key: 'sthai-mueang', regionKey: 'chiangmai', province: 'สุโขทัย', name: 'เมืองสุโขทัย', enName: 'Sukhothai Mueang', enProv: 'Sukhothai', lat: 17.0077, lng: 99.8232, pm25: 34.2, pm10: 50, o3: 91, aqi: 98, temp: 32.5, humidity: 50, wind: 5.5 },
-  { key: 'kph-mueang', regionKey: 'chiangmai', province: 'กำแพงเพชร', name: 'เมืองกำแพงเพชร', enName: 'Kamphaeng Phet', enProv: 'Kamphaeng Phet', lat: 16.4828, lng: 99.5226, pm25: 31.0, pm10: 46, o3: 87, aqi: 90, temp: 33.0, humidity: 51, wind: 5.8 },
-  { key: 'plt-mueang', regionKey: 'chiangmai', province: 'พิจิตร', name: 'เมืองพิจิตร', enName: 'Phichit Mueang', enProv: 'Phichit', lat: 16.4411, lng: 100.3501, pm25: 35.5, pm10: 52, o3: 93, aqi: 101, temp: 33.4, humidity: 49, wind: 5.2 },
-  { key: 'phet-mueang', regionKey: 'chiangmai', province: 'เพชรบูรณ์', name: 'เมืองเพชรบูรณ์', enName: 'Phetchabun Mueang', enProv: 'Phetchabun', lat: 16.4190, lng: 101.1593, pm25: 27.4, pm10: 40, o3: 80, aqi: 79, temp: 32.1, humidity: 54, wind: 4.6 },
-
-  // ภาคกลางเพิ่มเติม
-  { key: 'skn-mueang', regionKey: 'bangkok', province: 'สมุทรสาคร', name: 'เมืองสมุทรสาคร', enName: 'Samut Sakhon', enProv: 'Samut Sakhon', lat: 13.5475, lng: 100.2744, pm25: 39.0, pm10: 58, o3: 108, aqi: 110, temp: 32.0, humidity: 65, wind: 10.0 },
-  { key: 'ssg-mueang', regionKey: 'bangkok', province: 'สมุทรสงคราม', name: 'เมืองสมุทรสงคราม', enName: 'Samut Songkhram', enProv: 'Samut Songkhram', lat: 13.4098, lng: 100.0023, pm25: 25.0, pm10: 38, o3: 85, aqi: 75, temp: 31.5, humidity: 68, wind: 11.2 },
-  { key: 'nyok-mueang', regionKey: 'central', province: 'นครนายก', name: 'เมืองนครนายก', enName: 'Nakhon Nayok', enProv: 'Nakhon Nayok', lat: 14.2069, lng: 101.2131, pm25: 24.2, pm10: 36, o3: 83, aqi: 72, temp: 32.0, humidity: 58, wind: 7.0 },
-  { key: 'prc-mueang', regionKey: 'central', province: 'ปราจีนบุรี', name: 'เมืองปราจีนบุรี', enName: 'Prachinburi', enProv: 'Prachinburi', lat: 14.0531, lng: 101.3712, pm25: 29.1, pm10: 43, o3: 90, aqi: 85, temp: 32.8, humidity: 56, wind: 7.5 },
-  { key: 'skw-mueang', regionKey: 'central', province: 'สระแก้ว', name: 'เมืองสระแก้ว', enName: 'Sa Kaeo', enProv: 'Sa Kaeo', lat: 13.8, lng: 102.06, pm25: 26.5, pm10: 39, o3: 86, aqi: 78, temp: 33.0, humidity: 55, wind: 8.0 },
-  { key: 'cco-mueang', regionKey: 'central', province: 'ฉะเชิงเทรา', name: 'เมืองฉะเชิงเทรา', enName: 'Chachoengsao', enProv: 'Chachoengsao', lat: 13.6904, lng: 101.0779, pm25: 31.0, pm10: 46, o3: 95, aqi: 90, temp: 32.5, humidity: 62, wind: 9.0 },
-
-  // ภาคอีสานเพิ่มเติม
-  { key: 'loei-mueang', regionKey: 'khonkaen', province: 'เลย', name: 'เมืองเลย', enName: 'Loei Mueang', enProv: 'Loei', lat: 17.4860, lng: 101.7223, pm25: 21.0, pm10: 32, o3: 75, aqi: 65, temp: 29.0, humidity: 60, wind: 6.0 },
-  { key: 'nbl-mueang', regionKey: 'khonkaen', province: 'หนองบัวลำภู', name: 'หนองบัวลำภู', enName: 'Nong Bua Lam Phu', enProv: 'Nong Bua Lam Phu', lat: 17.2140, lng: 102.4413, pm25: 23.0, pm10: 35, o3: 78, aqi: 70, temp: 30.5, humidity: 55, wind: 8.5 },
-  { key: 'bkan-mueang', regionKey: 'khonkaen', province: 'บึงกาฬ', name: 'เมืองบึงกาฬ', enName: 'Bueng Kan', enProv: 'Bueng Kan', lat: 18.3644, lng: 103.6474, pm25: 19.5, pm10: 29, o3: 72, aqi: 60, temp: 30.0, humidity: 58, wind: 9.0 },
-  { key: 'snk-mueang', regionKey: 'khonkaen', province: 'สกลนคร', name: 'เมืองสกลนคร', enName: 'Sakon Nakhon', enProv: 'Sakon Nakhon', lat: 17.1664, lng: 104.1479, pm25: 20.2, pm10: 30, o3: 74, aqi: 62, temp: 30.2, humidity: 56, wind: 9.5 },
-  { key: 'nmp-mueang', regionKey: 'khonkaen', province: 'นครพนม', name: 'เมืองนครพนม', enName: 'Nakhon Phanom', enProv: 'Nakhon Phanom', lat: 17.4085, lng: 104.7797, pm25: 18.0, pm10: 27, o3: 70, aqi: 56, temp: 30.4, humidity: 57, wind: 10.0 },
-  { key: 'mdh-mueang', regionKey: 'khonkaen', province: 'มุกดาหาร', name: 'เมืองมุกดาหาร', enName: 'Mukdahan', enProv: 'Mukdahan', lat: 16.5453, lng: 104.7235, pm25: 21.5, pm10: 33, o3: 76, aqi: 66, temp: 31.0, humidity: 55, wind: 10.2 },
-  { key: 'kal-mueang', regionKey: 'khonkaen', province: 'กาฬสินธุ์', name: 'เมืองกาฬสินธุ์', enName: 'Kalasin', enProv: 'Kalasin', lat: 16.4348, lng: 103.5073, pm25: 23.8, pm10: 36, o3: 80, aqi: 73, temp: 31.2, humidity: 53, wind: 9.8 },
-  { key: 'msk-mueang', regionKey: 'khonkaen', province: 'มหาสารคาม', name: 'เมืองมหาสารคาม', enName: 'Maha Sarakham', enProv: 'Maha Sarakham', lat: 16.1833, lng: 103.3000, pm25: 24.5, pm10: 37, o3: 82, aqi: 74, temp: 31.5, humidity: 52, wind: 9.6 },
-  { key: 'ret-mueang', regionKey: 'khonkaen', province: 'ร้อยเอ็ด', name: 'เมืองร้อยเอ็ด', enName: 'Roi Et', enProv: 'Roi Et', lat: 16.0538, lng: 103.6520, pm25: 25.2, pm10: 38, o3: 83, aqi: 76, temp: 31.6, humidity: 51, wind: 9.5 },
-  { key: 'yst-mueang', regionKey: 'khonkaen', province: 'ยโสธร', name: 'เมืองยโสธร', enName: 'Yasothon', enProv: 'Yasothon', lat: 15.7926, lng: 104.1453, pm25: 22.0, pm10: 34, o3: 77, aqi: 68, temp: 31.8, humidity: 53, wind: 10.0 },
-  { key: 'act-mueang', regionKey: 'khonkaen', province: 'อำนาจเจริญ', name: 'อำนาจเจริญ', enName: 'Amnat Charoen', enProv: 'Amnat Charoen', lat: 15.8529, lng: 104.6258, pm25: 20.8, pm10: 31, o3: 75, aqi: 64, temp: 32.0, humidity: 52, wind: 10.5 },
-  { key: 'ssk-mueang', regionKey: 'khonkaen', province: 'ศรีสะเกษ', name: 'ศรีสะเกษ', enName: 'Sisaket', enProv: 'Sisaket', lat: 15.1186, lng: 104.3220, pm25: 24.0, pm10: 36, o3: 81, aqi: 73, temp: 31.7, humidity: 54, wind: 10.1 },
-  { key: 'srn-mueang', regionKey: 'khonkaen', province: 'สุรินทร์', name: 'สุรินทร์', enName: 'Surin', enProv: 'Surin', lat: 14.8818, lng: 103.4936, pm25: 25.5, pm10: 39, o3: 84, aqi: 77, temp: 31.8, humidity: 53, wind: 9.9 },
-  { key: 'brm-mueang-ex', regionKey: 'khonkaen', province: 'บุรีรัมย์', name: 'บุรีรัมย์ (2)', enName: 'Buriram 2', enProv: 'Buriram', lat: 14.985, lng: 103.095, pm25: 24.1, pm10: 37, o3: 82, aqi: 75, temp: 31.6, humidity: 52, wind: 10.0 },
-  { key: 'cyp-mueang', regionKey: 'khonkaen', province: 'ชัยภูมิ', name: 'ชัยภูมิ', enName: 'Chaiyaphum', enProv: 'Chaiyaphum', lat: 15.8068, lng: 102.0315, pm25: 23.2, pm10: 35, o3: 79, aqi: 71, temp: 31.4, humidity: 53, wind: 9.2 },
-
-  // ภาคใต้เพิ่มเติม
-  { key: 'cmp-mueang', regionKey: 'phuket', province: 'ชุมพร', name: 'ชุมพร', enName: 'Chumphon', enProv: 'Chumphon', lat: 10.4930, lng: 99.1800, pm25: 11.0, pm10: 19, o3: 60, aqi: 42, temp: 29.8, humidity: 77, wind: 15.0 },
-  { key: 'rng-mueang', regionKey: 'phuket', province: 'ระนอง', name: 'ระนอง', enName: 'Ranong', enProv: 'Ranong', lat: 9.9658, lng: 98.6348, pm25: 8.5, pm10: 15, o3: 55, aqi: 35, temp: 28.5, humidity: 82, wind: 18.0 },
-  { key: 'png-mueang', regionKey: 'phuket', province: 'พังงา', name: 'พังงา', enName: 'Phang Nga', enProv: 'Phang Nga', lat: 8.4445, lng: 98.5253, pm25: 10.2, pm10: 18, o3: 62, aqi: 41, temp: 29.2, humidity: 78, wind: 16.5 },
-  { key: 'ptg-mueang', regionKey: 'phuket', province: 'พัทลุง', name: 'พัทลุง', enName: 'Phatthalung', enProv: 'Phatthalung', lat: 7.6167, lng: 100.0833, pm25: 12.5, pm10: 21, o3: 65, aqi: 50, temp: 30.0, humidity: 75, wind: 13.0 },
-  { key: 'trg-mueang', regionKey: 'phuket', province: 'ตรัง', name: 'ตรัง', enName: 'Trang', enProv: 'Trang', lat: 7.5563, lng: 99.6112, pm25: 11.2, pm10: 19, o3: 63, aqi: 45, temp: 29.6, humidity: 77, wind: 14.5 },
-  { key: 'stn-mueang', regionKey: 'phuket', province: 'สตูล', name: 'สตูล', enName: 'Satun', enProv: 'Satun', lat: 6.6111, lng: 100.0644, pm25: 10.0, pm10: 17, o3: 59, aqi: 38, temp: 29.5, humidity: 79, wind: 15.2 },
-  { key: 'ptn-mueang', regionKey: 'phuket', province: 'ปัตตานี', name: 'ปัตตานี', enName: 'Pattani', enProv: 'Pattani', lat: 6.8672, lng: 101.2503, pm25: 13.0, pm10: 22, o3: 67, aqi: 52, temp: 30.1, humidity: 76, wind: 13.8 },
-  { key: 'yal-mueang', regionKey: 'phuket', province: 'ยะลา', name: 'ยะลา', enName: 'Yala', enProv: 'Yala', lat: 6.5411, lng: 101.2810, pm25: 11.8, pm10: 20, o3: 64, aqi: 47, temp: 29.8, humidity: 78, wind: 12.0 },
-  { key: 'nwt-mueang', regionKey: 'phuket', province: 'นราธิวาส', name: 'นราธิวาส', enName: 'Narathiwat', enProv: 'Narathiwat', lat: 6.4255, lng: 101.8253, pm25: 12.2, pm10: 21, o3: 65, aqi: 49, temp: 29.9, humidity: 77, wind: 12.5 }
-];
-
-
+  { key: 'nst-mueang', regionKey: 'phuket', province: 'นครศรีธรรมราช', name: 'นครศรีธรรมราช', enName: 'Nakhon Si Thammarat', enProv: 'Nakhon Si Thammarat', lat: 8.4304, lng: 99.9631, pm25: 12.6, pm10: 22, o3: 68, aqi: 52, temp: 30.0, humidity: 75, wind: 15.1 }
 ];
 
 const WORLD_CITIES = [
@@ -656,13 +607,8 @@ async function fetchBatch(items, includeHourly = true) {
 
 async function syncRealTimeAirQuality() {
   try {
-    const chunkSize = 30;
-    const batches = [];
-    for (let i = 0; i < DISTRICTS.length; i += chunkSize) {
-      batches.push(fetchBatch(DISTRICTS.slice(i, i + chunkSize), true));
-    }
-    batches.push(fetchBatch(WORLD_CITIES, false));
-    await Promise.all(batches);
+    const mid = Math.ceil(DISTRICTS.length / 2);
+    await Promise.all([fetchBatch(DISTRICTS.slice(0, mid), true), fetchBatch(DISTRICTS.slice(mid), true), fetchBatch(WORLD_CITIES, false)]);
     lastUpdatedTime = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
     const pill = document.getElementById('live-sync-pill');
     if (pill) pill.textContent = `LIVE ${lastUpdatedTime}`;
