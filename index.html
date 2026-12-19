@@ -6,30 +6,51 @@
   <title>PM 2.5 | แผนที่และคุณภาพอากาศประเทศไทยแบบเรียลไทม์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;1,6..72,300&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-theme="naturalism" data-font="ibm">
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="synapse-orbs" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
   <!-- Clean Top Navigation (No Login) -->
   <header class="site-header">
     <nav class="nav-bar" aria-label="เมนูหลัก">
       <a href="#top" class="nav-logo">
         <span class="logo-dot" aria-hidden="true"></span>
-        <span>PM 2.5 ประเทศไทย</span>
+        <span data-i18n="brand">PM 2.5 ประเทศไทย</span>
       </a>
 
       <div class="nav-pill">
-        <a href="#map-section">แผนที่ &amp; รายเขต</a>
-        <a href="#rankings-section">อันดับเมือง</a>
-        <a href="#charts-section">กราฟ 4 วัน</a>
-        <a href="#popular-zones-section">โซนยอดนิยม</a>
-        <a href="#world-section">เมืองต่างประเทศ</a>
+        <a href="#map-section" data-i18n="nav_map">แผนที่ &amp; รายเขต</a>
+        <a href="#rankings-section" data-i18n="nav_rank">อันดับเมือง</a>
+        <a href="#charts-section" data-i18n="nav_chart">กราฟ 4 วัน</a>
+        <a href="#popular-zones-section" data-i18n="nav_zones">โซนยอดนิยม</a>
+        <a href="#world-section" data-i18n="nav_world">เมืองต่างประเทศ</a>
       </div>
 
       <div class="nav-right">
+        <div class="customizer-bar" role="group" aria-label="ปรับแต่ง UI ภาษา และฟอนต์">
+          <select id="theme-select" class="ui-select" aria-label="เลือกธีม UI">
+            <option value="naturalism">UI 1: Naturalism (Lime)</option>
+            <option value="swiss">UI 2: Swiss Minimal</option>
+            <option value="synapse">UI 3: Synapse (Violet)</option>
+          </select>
+          <select id="font-select" class="ui-select" aria-label="เลือกฟอนต์">
+            <option value="ibm">ฟอนต์: IBM Plex</option>
+            <option value="prompt">ฟอนต์: Prompt</option>
+            <option value="sarabun">ฟอนต์: Sarabun</option>
+            <option value="editorial">ฟอนต์: Serif Editorial</option>
+          </select>
+          <button type="button" id="lang-toggle-btn" class="lang-btn" aria-label="สลับภาษา">TH / EN</button>
+        </div>
         <span id="live-sync-pill" class="live-sync-badge">กำลังซิงค์ข้อมูลสด...</span>
         <button
           type="button"
@@ -66,8 +87,8 @@
             <span class="status-dot" aria-hidden="true"></span>
             อัปเดตข้อมูลสดทุก 10 นาที • 64 พื้นที่ทั่วไทย + 8 เมืองต่างประเทศ
           </span>
-          <h1 class="hero-title">คุณภาพอากาศ &amp; ค่าฝุ่น PM 2.5 ในไทย</h1>
-          <p class="hero-subtitle">
+          <h1 class="hero-title" data-i18n="hero_title">คุณภาพอากาศ &amp; ค่าฝุ่น PM 2.5 ในไทย</h1>
+          <p class="hero-subtitle" data-i18n="hero_sub">
             เช็กค่าฝุ่น US AQI, PM 2.5, ก๊าซโอโซน (O₃) และสภาพอากาศแบบเรียลไทม์ กดที่ตัวเลขบนแผนที่หรือเลือกเขตที่ต้องการได้เลย
           </p>
         </div>

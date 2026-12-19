@@ -1,16 +1,65 @@
-:root {
-  --bg: #0F141B;
-  --surface: #171E28;
-  --surface-card: #1F2937;
-  --surface-hover: #273446;
-  --fg: #F8FAFC;
-  --fg-muted: #CBD5E1;
-  --fg-subtle: #94A3B8;
+/* Theme 1: Digital Naturalism (Default — #0C0A09 / #1C1917 / #D4F268) */
+:root,
+body[data-theme="naturalism"] {
+  --bg: #0C0A09;
+  --surface: #1C1917;
+  --surface-card: #292524;
+  --surface-hover: #36302E;
+  --fg: #E7E5E4;
+  --fg-muted: #D6D3D1;
+  --fg-subtle: #A8A29E;
   --lime: #D4F268;
-  --lime-ink: #0F141B;
-  --border: rgba(255, 255, 255, 0.14);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  --lime-ink: #0C0A09;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme 2: Swiss Minimalist (#F2F2F2 / #111111 / Brutalist Monochrome) */
+body[data-theme="swiss"] {
+  --bg: #F2F2F2;
+  --surface: #FFFFFF;
+  --surface-card: #EAEAEA;
+  --surface-hover: #DCDCDC;
+  --fg: #111111;
+  --fg-muted: #333333;
+  --fg-subtle: #595959;
+  --lime: #111111;
+  --lime-ink: #F2F2F2;
+  --border: rgba(17, 17, 17, 0.14);
+  --border-strong: rgba(17, 17, 17, 0.28);
+}
+
+/* Theme 3: Synapse Futuristic (#030303 / #8B5CF6 Violet / #06B6D4 Cyan) */
+body[data-theme="synapse"] {
+  --bg: #030303;
+  --surface: rgba(12, 12, 16, 0.85);
+  --surface-card: rgba(22, 22, 30, 0.9);
+  --surface-hover: rgba(139, 92, 246, 0.18);
+  --fg: #FFFFFF;
+  --fg-muted: #D4D4D8;
+  --fg-subtle: #A1A1AA;
+  --lime: #8B5CF6;
+  --lime-ink: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(139, 92, 246, 0.4);
+}
+
+/* Font Switcher */
+body[data-font="ibm"] { font-family: 'IBM Plex Sans Thai', 'Instrument Sans', sans-serif; }
+body[data-font="prompt"] { font-family: 'Prompt', 'IBM Plex Sans Thai', sans-serif; }
+body[data-font="sarabun"] { font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif; }
+body[data-font="editorial"] h1,
+body[data-font="editorial"] h2,
+body[data-font="editorial"] h3 {
+  font-family: 'Newsreader', 'Instrument Serif', 'IBM Plex Sans Thai', serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+body[data-theme="swiss"] h1,
+body[data-theme="swiss"] h2 {
+  font-family: 'Clash Display', 'IBM Plex Sans Thai', sans-serif;
+  letter-spacing: -0.04em;
 }
 
 *,
@@ -50,6 +99,89 @@ input {
 :focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 2px;
+}
+
+/* Noise Overlay (Naturalism) & Ambient Orbs (Synapse) */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body[data-theme="swiss"] .noise-overlay {
+  display: none;
+}
+
+.synapse-orbs {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+body[data-theme="synapse"] .synapse-orbs {
+  display: block;
+}
+
+.synapse-orbs .orb {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.35;
+}
+
+.synapse-orbs .orb-violet {
+  top: -120px;
+  left: 45%;
+  background: rgba(139, 92, 246, 0.45);
+}
+
+.synapse-orbs .orb-cyan {
+  bottom: 5%;
+  left: -100px;
+  background: rgba(6, 182, 212, 0.35);
+}
+
+/* Customizer Controls (Theme, Font, Language) */
+.customizer-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ui-select,
+.lang-btn {
+  background: var(--surface-card);
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-select:hover,
+.lang-btn:hover {
+  border-color: var(--lime);
+}
+
+body[data-theme="swiss"] .site-header {
+  background: rgba(242, 242, 242, 0.92);
+}
+
+body[data-theme="swiss"] .live-sync-badge {
+  color: #15803D;
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.35);
 }
 
 /* Header & Navigation */
@@ -1061,6 +1193,16 @@ input {
 }
 
 /* Responsive */
+@media (max-width: 1120px) {
+  .nav-pill {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 980px) {
   .hero-top-row,
   .map-layout,
@@ -1073,16 +1215,14 @@ input {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .nav-pill {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
-
   .pm25-map {
     height: 310px;
+  }
+}
+
+@media (max-width: 720px) {
+  .customizer-bar {
+    display: none;
   }
 }
 
