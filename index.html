@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AERO-TH | ระบบตรวจวัดและวิเคราะห์ค่าฝุ่น PM 2.5 อัจฉริยะ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Orbs -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <!-- Fixed Navigation Pill -->
+  <header class="nav-pill-wrapper">
+    <nav class="nav-pill" aria-label="เมนูหลัก">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">AERO-TH</span>
+      </a>
+      <div class="nav-links">
+        <a href="#charts">กราฟค่าฝุ่น</a>
+        <a href="#features">ผู้ใช้งาน</a>
+        <a href="#database">Database &amp; API</a>
+        <a href="login/index.html">ล็อกอิน / สมัคร</a>
+      </div>
+      <a href="login/index.html" class="nav-cta">เข้าสู่ระบบ</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-radial-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="status-pill stagger-1">
+          <span class="pulse-dot"></span>
+          <span>ระบบติดตามคุณภาพอากาศ PM 2.5 แบบเรียลไทม์ • ประเทศไทย</span>
+        </div>
+
+        <h1 class="hero-title stagger-2">
+          PM2.5<br />
+          <span class="shimmer-word">ติดตามค่าฝุ่นแม่นยำ</span>
+        </h1>
+
+        <p class="hero-subtitle stagger-3">
+          แพลตฟอร์มวิเคราะห์สภาพอากาศและค่าฝุ่นละอองขนาดเล็ก PM 2.5 รายชั่วโมง
+          เปรียบเทียบข้อมูลย้อนหลัง 3 วัน ค่าเฉลี่ยหลายภูมิภาค พร้อมระบบแจ้งเตือนพิกัดลูกค้า
+          ขับเคลื่อนด้วย FastAPI และ Supabase
+        </p>
+
+        <div class="hero-actions stagger-4">
+          <a href="#charts" class="shiny-btn">
+            <span class="shiny-btn-inner">ดูกราฟค่าฝุ่นวันนี้</span>
+          </a>
+          <a href="login/index.html" class="secondary-link">
+            เข้าสู่ระบบ / สมัครสมาชิก &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Ticker -->
+    <section class="ticker-section" aria-label="ค่าฝุ่น PM 2.5 ล่าสุดแต่ละภูมิภาค">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <div class="ticker-item">
+            <span class="ticker-label">กรุงเทพฯ (วันนี้)</span>
+            <span class="ticker-val text-cyan">38.4 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เชียงใหม่ (ภาคเหนือ)</span>
+            <span class="ticker-val text-violet">54.2 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ขอนแก่น (อีสาน)</span>
+            <span class="ticker-val text-emerald">29.1 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ชลบุรี (ตะวันออก)</span>
+            <span class="ticker-val text-cyan">31.8 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ภูเก็ต (ภาคใต้)</span>
+            <span class="ticker-val text-emerald">16.5 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เฉลี่ยเมื่อวาน</span>
+            <span class="ticker-val">35.7 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เฉลี่ย 3 วันก่อน</span>
+            <span class="ticker-val">41.2 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ความแม่นยำพิกัด</span>
+            <span class="ticker-val text-emerald">±4.2 เมตร</span>
+          </div>
+        </div>
+        <!-- Duplicate for seamless infinite loop -->
+        <div class="ticker-group" aria-hidden="true">
+          <div class="ticker-item">
+            <span class="ticker-label">กรุงเทพฯ (วันนี้)</span>
+            <span class="ticker-val text-cyan">38.4 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เชียงใหม่ (ภาคเหนือ)</span>
+            <span class="ticker-val text-violet">54.2 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ขอนแก่น (อีสาน)</span>
+            <span class="ticker-val text-emerald">29.1 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ชลบุรี (ตะวันออก)</span>
+            <span class="ticker-val text-cyan">31.8 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ภูเก็ต (ภาคใต้)</span>
+            <span class="ticker-val text-emerald">16.5 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เฉลี่ยเมื่อวาน</span>
+            <span class="ticker-val">35.7 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">เฉลี่ย 3 วันก่อน</span>
+            <span class="ticker-val">41.2 µg/m³</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ticker-label">ความแม่นยำพิกัด</span>
+            <span class="ticker-val text-emerald">±4.2 เมตร</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Graphs & Dashboard Section (หน้า 2 - กราฟิกและข้อมูลชัดเจน) -->
+    <section id="charts" class="section-container">
+      <div class="section-header reveal">
+        <span class="section-kicker">หน้า 2 • กราฟิกวิเคราะห์ข้อมูล PM 2.5</span>
+        <h2 class="section-title">กราฟค่าฝุ่นรายชั่วโมง &amp; เปรียบเทียบย้อนหลัง</h2>
+        <p class="section-desc">
+          แสดงผลกราฟความเข้มข้นสูง อ่านค่าง่าย เปรียบเทียบค่า PM 2.5 วันนี้ เมื่อวาน เมื่อวานก่อน และ 3 วันก่อน
+          พร้อมระบบค้นหาพื้นที่และบันทึกพิกัดความแม่นยำ
+        </p>
+      </div>
+
+      <!-- Summary KPI Row -->
+      <div class="kpi-grid reveal">
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">ค่าฝุ่นวันนี้ (ล่าสุด)</span>
+          <div class="kpi-value-row">
+            <span id="kpi-today" class="kpi-value text-cyan">38.4</span>
+            <span class="kpi-unit">µg/m³</span>
+          </div>
+          <span id="kpi-status" class="kpi-badge badge-moderate">ปานกลาง • แนะนำสวมหน้ากาก</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">ค่าฝุ่นเมื่อวาน</span>
+          <div class="kpi-value-row">
+            <span id="kpi-yesterday" class="kpi-value">35.7</span>
+            <span class="kpi-unit">µg/m³</span>
+          </div>
+          <span class="kpi-sub">เทียบวันนี้ +7.5%</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">เมื่อวานก่อน (2 วันก่อน)</span>
+          <div class="kpi-value-row">
+            <span id="kpi-2days" class="kpi-value">32.0</span>
+            <span class="kpi-unit">µg/m³</span>
+          </div>
+          <span class="kpi-sub">บันทึกครบ 24 ชั่วโมง</span>
+        </div>
+        <div class="glass-card kpi-card">
+          <span class="kpi-label">3 วันก่อน</span>
+          <div class="kpi-value-row">
+            <span id="kpi-3days" class="kpi-value text-violet">41.2</span>
+            <span class="kpi-unit">µg/m³</span>
+          </div>
+          <span class="kpi-sub">ค่าเฉลี่ยรายวันย้อนหลัง</span>
+        </div>
+      </div>
+
+      <!-- Search & Region Selector Bar -->
+      <div class="glass-card control-bar reveal">
+        <div class="search-box">
+          <label for="area-search" class="control-label">ระบบค้นหาพื้นที่ที่สามารถตรวจวัดได้</label>
+          <div class="search-input-wrap">
+            <input
+              type="text"
+              id="area-search"
+              placeholder="พิมพ์ชื่อจังหวัดหรือพื้นที่ เช่น กรุงเทพ, เชียงใหม่, ขอนแก่น, ชลบุรี, ภูเก็ต..."
+              autocomplete="off"
+            />
+            <button type="button" id="search-btn" class="mini-btn">ค้นหาพื้นที่</button>
+          </div>
+          <p id="search-result-meta" class="search-meta">
+            กำลังแสดง: กรุงเทพมหานคร (พิกัด 13.7563° N, 100.5018° E • ความแม่นยำ ±4.2 ม.)
+          </p>
+        </div>
+        <div class="region-pills" role="group" aria-label="เลือกภูมิภาค">
+          <button type="button" class="region-pill active" data-region="bangkok">กรุงเทพฯ</button>
+          <button type="button" class="region-pill" data-region="chiangmai">เชียงใหม่</button>
+          <button type="button" class="region-pill" data-region="khonkaen">ขอนแก่น</button>
+          <button type="button" class="region-pill" data-region="chonburi">ชลบุรี</button>
+          <button type="button" class="region-pill" data-region="phuket">ภูเก็ต</button>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid reveal">
+        <div class="glass-card chart-panel chart-wide">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">กราฟค่า PM 2.5 ทุกชั่วโมง (เปรียบเทียบวันนี้ vs ย้อนหลัง 3 วัน)</h3>
+              <p class="chart-subtitle">หน่วย: ไมโครกรัมต่อลูกบาศก์เมตร (µg/m³) • อัปเดตจากตาราง pm25_hourly_readings</p>
+            </div>
+            <div class="chart-legend-note">
+              <span class="dot-cyan"></span> วันนี้
+              <span class="dot-violet"></span> เมื่อวาน
+              <span class="dot-white"></span> 3 วันก่อน
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="hourlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">ค่าเฉลี่ยค่าฝุ่นหลายภูมิภาค</h3>
+              <p class="chart-subtitle">เปรียบเทียบค่าเฉลี่ย 24 ชม. ล่าสุดทั่วประเทศ</p>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="regionChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Grid (1. ผู้ใช้งาน) -->
+    <section id="features" class="section-container">
+      <div class="section-header reveal">
+        <span class="section-kicker">1. สำหรับผู้ใช้งาน</span>
+        <h2 class="section-title">ครบทุกฟังก์ชันที่ผู้ใช้งานต้องการ</h2>
+        <p class="section-desc">
+          ออกแบบให้ผู้ใช้งานทั่วไปตรวจสอบคุณภาพอากาศรอบตัวได้อย่างรวดเร็ว ชัดเจน และแจ้งเตือนทันท่วงที
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon icon-cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+            </svg>
+          </div>
+          <h3 class="feature-title">เช็คค่าฝุ่นวันนี้</h3>
+          <p class="feature-body">
+            ดูค่า PM 2.5 ล่าสุดแบบเรียลไทม์ทุกชั่วโมง พร้อมกราฟเปรียบเทียบกับเมื่อวาน เมื่อวานก่อน และ 3 วันก่อน
+            เพื่อประเมินแนวโน้มก่อนออกจากบ้าน
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon icon-violet">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </div>
+          <h3 class="feature-title">การแจ้งเตือนอัจฉริยะ</h3>
+          <p class="feature-body">
+            แจ้งเตือนอัตโนมัติเมื่อค่าฝุ่นในพื้นที่ที่ลูกค้าบันทึกไว้เกินเกณฑ์ปลอดภัย
+            ช่วยให้ป้องกันสุขภาพและวางแผนการเดินทางได้ล่วงหน้า
+          </p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon icon-emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <h3 class="feature-title">สภาพแวดล้อม &amp; พิกัดสถานที่</h3>
+          <p class="feature-body">
+            บันทึกข้อมูลตำแหน่งลูกค้า (ที่อยู่) พิกัด GPS พร้อมค่าความแม่นยำ และสภาพแวดล้อมของสถานที่นั้นๆ
+            เพื่อแสดงข้อมูลที่ตรงจุดที่สุด
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Database & API Architecture Section (หมวดหมู่ Database + FastAPI) -->
+    <section id="database" class="section-container">
+      <div class="section-header reveal">
+        <span class="section-kicker">3. API (Python FastAPI) &amp; 4. หมวดหมู่ Database (Supabase)</span>
+        <h2 class="section-title">โครงสร้างฐานข้อมูลและ API ที่ระบบจัดเก็บ</h2>
+        <p class="section-desc">
+          รายละเอียดข้อมูลทั้งหมดที่ออกแบบไว้ใน PostgreSQL (Supabase) สำหรับเชื่อมต่อกับ Python FastAPI และหน้าเว็บ Frontend
+        </p>
+      </div>
+
+      <!-- Database Requirements Checklist Grid -->
+      <div class="db-spec-grid reveal">
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">01 • CUSTOMER_LOCATIONS</span>
+          <h4>เก็บข้อมูลตำแหน่งลูกค้า (ที่อยู่)</h4>
+          <p>จัดเก็บที่อยู่ผู้ใช้ พิกัด Latitude / Longitude และพื้นที่ที่ต้องการรับการแจ้งเตือน</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">02 • HISTORY_YESTERDAY</span>
+          <h4>เก็บค่าฝุ่นเมื่อวาน</h4>
+          <p>บันทึกค่า PM 2.5 ย้อนหลัง 1 วัน เพื่อเปรียบเทียบความเปลี่ยนแปลงรายวัน</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">03 • HISTORY_2_DAYS_AGO</span>
+          <h4>เก็บค่าฝุ่นของเมื่อวานก่อน</h4>
+          <p>บันทึกข้อมูลย้อนหลัง 2 วัน สำหรับวิเคราะห์แนวโน้มระยะสั้นบนกราฟ</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">04 • HISTORY_3_DAYS_AGO</span>
+          <h4>เก็บค่าฝุ่น 3 วันก่อน</h4>
+          <p>เก็บสถิติย้อนหลัง 3 วันเต็ม เพื่อคำนวณค่าเฉลี่ยสะสมและพยากรณ์คุณภาพอากาศ</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">05 • HOURLY_READINGS</span>
+          <h4>เก็บค่า PM ทุกชั่วโมง</h4>
+          <p>บันทึกค่าความเข้มข้น PM 2.5 รายชั่วโมง (24 จุด/วัน) พร้อมสภาพแวดล้อม</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">06 • GEO_ACCURACY</span>
+          <h4>บันทึกพิกัด &amp; ความแม่นยำ</h4>
+          <p>บันทึกค่าความแม่นยำของตำแหน่ง (เมตร) และพื้นที่/ตำแหน่งสถานีที่ตรวจวัด</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">07 • AREA_SEARCH</span>
+          <h4>ระบบค้นหาพื้นที่ที่ทำได้</h4>
+          <p>ตารางพื้นที่ให้บริการที่รองรับการค้นหาและตรวจสอบความพร้อมของสถานีตรวจวัด</p>
+        </div>
+        <div class="glass-card db-spec-item">
+          <span class="db-tag">08 • REGIONAL_AVERAGE</span>
+          <h4>ค่าเฉลี่ยค่าฝุ่นหลายภูมิภาค</h4>
+          <p>View คำนวณค่าเฉลี่ย PM 2.5 แยกตามภูมิภาค (เหนือ, กลาง, อีสาน, ตะวันออก, ใต้)</p>
+        </div>
+      </div>
+
+      <!-- Dark IDE-Style Code Integration Block -->
+      <div class="ide-window reveal">
+        <div class="ide-toolbar">
+          <div class="ide-dots" aria-hidden="true">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+          </div>
+          <div class="ide-tabs">
+            <button type="button" class="ide-tab active" data-code="sql">supabase/schema.sql</button>
+            <button type="button" class="ide-tab" data-code="python">api/main.py (FastAPI)</button>
+          </div>
+          <button type="button" id="copy-code-btn" class="copy-btn" title="คัดลอกโค้ด">
+            คัดลอกโค้ด
+          </button>
+        </div>
+        <pre class="ide-code"><code id="code-display"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">AERO-TH</div>
+        <p class="footer-tagline">
+          ระบบตรวจวัดและวิเคราะห์ค่าฝุ่น PM 2.5<br />
+          ออกแบบด้วยระบบ Synapse Design System
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading">หน้าเว็บไซต์</h4>
+        <ul class="footer-list">
+          <li><a href="#hero">หน้าแรก</a></li>
+          <li><a href="#charts">กราฟค่าฝุ่นวันนี้</a></li>
+          <li><a href="login/index.html">เข้าสู่ระบบ / สมัครสมาชิก</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">โครงสร้างระบบ</h4>
+        <ul class="footer-list">
+          <li><a href="#features">ฟีเจอร์ผู้ใช้งาน</a></li>
+          <li><a href="#database">หมวดหมู่ Database</a></li>
+          <li><a href="#database">Python FastAPI</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">การเชื่อมต่อ</h4>
+        <ul class="footer-list">
+          <li><span>Supabase PostgreSQL + Auth</span></li>
+          <li><span>GitHub: airpollution-pm2.5</span></li>
+          <li><span>โหมดแสดงผล: ภาษาไทย</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 AERO-TH • โปรเจกต์ระบบตรวจวัดฝุ่น PM 2.5</span>
+      <span class="system-status">
+        <span class="pulse-dot"></span>
+        ทุกระบบทำงานปกติ
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
