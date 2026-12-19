@@ -1,0 +1,35 @@
+# Environment & secrets (NEVER commit!)
+.env
+backend/.env
+*.env.local
+*.pem
+*.key
+
+# Python virtual environment & caches
+venv/
+backend/venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs & temp exports
+*.log
+logs/
+*.csv.tmp
+*.bak
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Raw large downloaded geo archives (keep simplified geojson only)
+backend/scripts/raw_geo/
