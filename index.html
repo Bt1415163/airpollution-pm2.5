@@ -174,20 +174,87 @@
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
-                <input type="text" id="area-search" placeholder="ค้นหาพื้นที่ เช่น กรุงเทพ" aria-label="ค้นหาพื้นที่" />
+                <input type="text" id="area-search" placeholder="ค้นหาเขตหรือจังหวัด เช่น บางเขน, ปทุมวัน, แม่ริม, พัทยา" aria-label="ค้นหาเขตหรือจังหวัด" />
               </div>
               <button type="button" id="search-btn" class="btn-lime">ค้นหา</button>
             </div>
 
-            <div class="region-pills" role="group" aria-label="เลือกภูมิภาค">
-              <button type="button" class="region-pill active" data-region="bangkok" aria-pressed="true">กรุงเทพฯ</button>
+            <div class="region-pills" role="group" aria-label="เลือกจังหวัดหรือภูมิภาค">
+              <button type="button" class="region-pill active" data-region="all" aria-pressed="true">ทุกจังหวัด (17 เขต)</button>
+              <button type="button" class="region-pill" data-region="bangkok" aria-pressed="false">กรุงเทพฯ</button>
               <button type="button" class="region-pill" data-region="chiangmai" aria-pressed="false">เชียงใหม่</button>
               <button type="button" class="region-pill" data-region="khonkaen" aria-pressed="false">ขอนแก่น</button>
               <button type="button" class="region-pill" data-region="chonburi" aria-pressed="false">ชลบุรี</button>
               <button type="button" class="region-pill" data-region="phuket" aria-pressed="false">ภูเก็ต</button>
             </div>
           </div>
-          <p id="search-result-meta" class="chart-sub">กำลังแสดง: กรุงเทพมหานคร (เขตปทุมวัน / สยาม) • ข้อมูลตัวอย่าง</p>
+          <p id="search-result-meta" class="chart-sub">กำลังแสดง: เขตปทุมวัน (สยาม), กรุงเทพมหานคร • ข้อมูลจำลองระดับเขต (อ้างอิงเกณฑ์กรมควบคุมมลพิษ)</p>
+
+          <!-- Compact Framed Map + Selected District Detail Card -->
+          <div class="map-frame-grid">
+            <div class="map-frame-box">
+              <div class="map-header-row">
+                <h3 class="map-title">แผนที่จุดตรวจวัดรายเขต (ประเทศไทย)</h3>
+                <span id="map-active-badge" class="btn-lime" style="font-size: 12px; padding: 6px 14px;">เขตปทุมวัน (38.4 µg/m³)</span>
+              </div>
+              <div
+                id="pm25-map"
+                class="pm25-map"
+                role="region"
+                aria-label="แผนที่จุดตรวจวัดค่าฝุ่น PM 2.5 รายเขตและรายจังหวัด"
+              ></div>
+              <div class="map-caption-bar">
+                <span>เลื่อนลูกกลิ้งเมาส์ในกรอบเพื่อซูมแผนที่ (แยกจากการเลื่อนหน้าเว็บ)</span>
+                <div class="pcd-legend" aria-label="เกณฑ์สี PM 2.5 กรมควบคุมมลพิษ">
+                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#38BDF8"></span>ดีมาก</span>
+                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#34D399"></span>ดี</span>
+                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#FBBF24"></span>ปานกลาง</span>
+                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#F97316"></span>เริ่มมีผลกระทบ</span>
+                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#EF4444"></span>มีผลกระทบ</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="district-detail-card" aria-label="รายละเอียดเขตที่เลือก">
+              <div class="district-detail-header">
+                <div>
+                  <h3 id="detail-district-name" class="district-detail-title">เขตปทุมวัน (สยาม)</h3>
+                  <p id="detail-province-name" class="district-detail-province">กรุงเทพมหานคร • 13.7466° N, 100.5347° E</p>
+                </div>
+                <span id="detail-status-pill" class="district-status-pill">เริ่มมีผลกระทบต่อสุขภาพ</span>
+              </div>
+
+              <div class="district-metrics-grid">
+                <div class="district-metric-item">
+                  <span class="district-metric-label">ค่าฝุ่น PM 2.5</span>
+                  <span id="detail-pm25" class="district-metric-val">38.4 µg/m³</span>
+                </div>
+                <div class="district-metric-item">
+                  <span class="district-metric-label">ดัชนี AQI (ไทย)</span>
+                  <span id="detail-aqi" class="district-metric-val">103 AQI</span>
+                </div>
+                <div class="district-metric-item">
+                  <span class="district-metric-label">อุณหภูมิ / ความชื้น</span>
+                  <span id="detail-weather" class="district-metric-val">32.5°C / 62%</span>
+                </div>
+                <div class="district-metric-item">
+                  <span class="district-metric-label">ความเร็วลม</span>
+                  <span id="detail-wind" class="district-metric-val">9.2 km/h</span>
+                </div>
+              </div>
+
+              <p id="detail-env-note" class="district-env-note">
+                สภาพแวดล้อม: จราจรหนาแน่น ใจกลางเมือง (ข้อมูลจำลองสำหรับทดสอบการแสดงผล)
+              </p>
+            </aside>
+          </div>
+
+          <!-- District Selector Grid -->
+          <div class="district-filter-bar">
+            <h3 class="map-title">รายละเอียดรายเขต / อำเภอ (<span id="district-count">17</span> พื้นที่)</h3>
+            <span class="chart-sub" style="margin-bottom:0;">คลิกที่เขตเพื่อดูรายละเอียดและโฟกัสบนแผนที่</span>
+          </div>
+          <div id="district-grid" class="district-grid" role="list" aria-label="รายการเขตตรวจวัด PM 2.5"></div>
 
           <div class="charts-grid">
             <div class="chart-card">
@@ -207,19 +274,8 @@
           </div>
         </div>
 
-        <!-- Panel 2: Interactive City Map + Showcase Grid (3:4 Cards with Y-offset) -->
+        <!-- Panel 2: Showcase Grid (3:4 Cards with Y-offset) -->
         <div id="panel-showcase" class="folder-panel hidden" role="tabpanel">
-          <div class="map-section-wrap">
-            <div class="map-header-row">
-              <div>
-                <h3 class="map-title">แผนที่จุดตรวจวัดรายเมือง (ประเทศไทย)</h3>
-                <p class="chart-sub">คลิกที่หมุดบนแผนที่หรือการ์ดเมืองด้านล่าง เพื่อดูพิกัดและค่า PM 2.5 ประจำเมืองนั้นทันที</p>
-              </div>
-              <span id="map-active-badge" class="btn-lime" style="font-size: 13px; padding: 8px 16px;">กำลังโฟกัส: กรุงเทพมหานคร</span>
-            </div>
-            <div id="pm25-map" class="pm25-map" aria-label="แผนที่จุดตรวจวัดค่าฝุ่น PM 2.5 ประเทศไทย"></div>
-          </div>
-
           <div class="showcase-grid">
             <article class="showcase-card showcase-bg-1" data-city-card="bangkok" tabindex="0" role="button">
               <div class="catalog-label" style="top: 20px; bottom: auto;">

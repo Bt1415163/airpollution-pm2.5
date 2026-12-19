@@ -3,8 +3,8 @@
   --surface: #1C1917;
   --surface-card: #292524;
   --fg: #E7E5E4;
-  --fg-muted: rgba(231, 229, 228, 0.65);
-  --fg-subtle: rgba(231, 229, 228, 0.45);
+  --fg-muted: rgba(231, 229, 228, 0.78);
+  --fg-subtle: #9CA3AF;
   --lime: #D4F268;
   --lime-ink: #0C0A09;
   --border: rgba(255, 255, 255, 0.1);
@@ -695,9 +695,20 @@ select {
   position: relative;
 }
 
-/* Interactive City Map */
-.map-section-wrap {
+/* Compact Framed Interactive City Map */
+.map-frame-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) 1fr;
+  gap: 24px;
+  align-items: start;
   margin-bottom: 28px;
+}
+
+.map-frame-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 16px;
 }
 
 .map-header-row {
@@ -705,20 +716,20 @@ select {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .map-title {
-  font-family: 'Newsreader', 'IBM Plex Sans Thai', serif;
-  font-weight: 300;
-  font-size: 26px;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
 }
 
 .pm25-map {
   width: 100%;
-  height: 360px;
-  border-radius: 24px;
+  height: 280px;
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: #0C0A09;
   z-index: 1;
@@ -726,6 +737,182 @@ select {
 
 .pm25-map .leaflet-tile-pane {
   filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+.map-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--fg-subtle);
+}
+
+.pcd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.pcd-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.pcd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+/* Selected District Detail Card */
+.district-detail-card {
+  background: rgba(12, 10, 9, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.district-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.district-detail-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.district-detail-province {
+  font-size: 13px;
+  color: var(--fg-subtle);
+}
+
+.district-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+
+.district-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.district-metric-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.district-metric-label {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-subtle);
+}
+
+.district-metric-val {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.district-env-note {
+  font-size: 13px;
+  color: var(--fg-muted);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* District List Table / Cards */
+.district-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.district-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.district-chip-card {
+  text-align: left;
+  background: rgba(12, 10, 9, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--fg);
+  transition: border-color 250ms var(--ease-editorial), transform 250ms var(--ease-editorial);
+}
+
+.district-chip-card:hover {
+  border-color: var(--lime);
+  transform: translateY(-2px);
+}
+
+.district-chip-card.active {
+  border-color: var(--lime);
+  background: rgba(212, 242, 104, 0.08);
+}
+
+.district-chip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.district-chip-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.district-chip-pm {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.district-chip-sub {
+  font-size: 12px;
+  color: var(--fg-subtle);
+}
+
+@media (max-width: 960px) {
+  .map-frame-grid {
+    grid-template-columns: 1fr;
+  }
+  .pm25-map {
+    height: 220px;
+  }
 }
 
 .leaflet-popup-content-wrapper,
