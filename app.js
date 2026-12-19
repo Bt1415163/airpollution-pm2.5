@@ -574,7 +574,78 @@ async function syncRealTimeAirQuality() {
   }
 }
 
+// ระบบสลับภาษา TH / EN และธีม UI / ฟอนต์
+const I18N = {
+  th: {
+    brand: 'PM 2.5 ประเทศไทย',
+    nav_map: 'แผนที่ & รายเขต',
+    nav_rank: 'อันดับเมือง',
+    nav_chart: 'กราฟ 4 วัน',
+    nav_zones: 'โซนยอดนิยม',
+    nav_world: 'เมืองต่างประเทศ',
+    hero_title: 'คุณภาพอากาศ & ค่าฝุ่น PM 2.5 ในไทย',
+    hero_sub: 'เช็กค่าฝุ่น US AQI, PM 2.5, ก๊าซโอโซน (O₃) และสภาพอากาศแบบเรียลไทม์ กดที่ตัวเลขบนแผนที่หรือเลือกเขตที่ต้องการได้เลย'
+  },
+  en: {
+    brand: 'PM 2.5 Thailand',
+    nav_map: 'Map & Districts',
+    nav_rank: 'Rankings',
+    nav_chart: '4-Day Charts',
+    nav_zones: 'Popular Zones',
+    nav_world: 'World Cities',
+    hero_title: 'Thailand Air Quality & PM 2.5 Live',
+    hero_sub: 'Real-time US AQI, PM 2.5, Ozone (O₃), and weather across 64 Thai districts. Click any numbered marker or search below.'
+  }
+};
+
+let currentLang = 'th';
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.th;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  const langBtn = document.getElementById('lang-toggle-btn');
+  if (langBtn) langBtn.textContent = lang === 'th' ? 'TH / EN' : 'EN / TH';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Theme, Font, Language Switchers
+  const themeSelect = document.getElementById('theme-select');
+  const fontSelect = document.getElementById('font-select');
+  const langBtn = document.getElementById('lang-toggle-btn');
+
+  const savedTheme = localStorage.getItem('pm25_theme') || 'naturalism';
+  const savedFont = localStorage.getItem('pm25_font') || 'ibm';
+  const savedLang = localStorage.getItem('pm25_lang') || 'th';
+
+  document.body.setAttribute('data-theme', savedTheme);
+  document.body.setAttribute('data-font', savedFont);
+  if (themeSelect) themeSelect.value = savedTheme;
+  if (fontSelect) fontSelect.value = savedFont;
+  applyLanguage(savedLang);
+
+  themeSelect?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    document.body.setAttribute('data-theme', val);
+    localStorage.setItem('pm25_theme', val);
+  });
+
+  fontSelect?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    document.body.setAttribute('data-font', val);
+    localStorage.setItem('pm25_font', val);
+  });
+
+  langBtn?.addEventListener('click', () => {
+    const next = currentLang === 'th' ? 'en' : 'th';
+    localStorage.setItem('pm25_lang', next);
+    applyLanguage(next);
+  });
+
   initCharts();
   initCityMap();
   renderQuickZones();
