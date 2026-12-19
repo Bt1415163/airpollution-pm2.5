@@ -617,9 +617,104 @@ async function syncRealTimeAirQuality() {
   } catch { /* fallback data remains visible */ }
 }
 
+// หมุนเวียนการ์ดจุดตรวจหน้าแรกทุก 6 วินาที (เหมือน news ticker โดยไม่เปลี่ยนตำแหน่งแผนที่)
+let heroTickerIdx = 0;
+function startHeroTicker() {
+  const inner = document.querySelector('.hero-focus-inner');
+  if (!inner) return;
+  const cycleList = DISTRICTS.filter((d) => d.popular);
+  if (!cycleList.length) return;
+
+  setInterval(() => {
+    heroTickerIdx = (heroTickerIdx + 1) % cycleList.length;
+    const d = cycleList[heroTickerIdx];
+    const info = getAqiInfo(d.aqi);
+    inner.classList.add('is-fading');
+    setTimeout(() => {
+      document.getElementById('hero-pm-place').textContent = dName(d);
+      document.getElementById('hero-aqi-val').textContent = String(d.aqi);
+      document.getElementById('hero-pm-val').textContent = `${d.pm25.toFixed(1)} µg/m³`;
+      document.getElementById('hero-pollutant').textContent = `O₃: ${d.o3 ?? '--'} µg/m³`;
+      document.getElementById('hero-coords').textContent = `${d.lat.toFixed(4)}° N, ${d.lng.toFixed(4)}° E`;
+      const badge = document.getElementById('hero-sticky-badge');
+      badge.textContent = info.label;
+      badge.style.background = info.color;
+      badge.style.color = '#0F141B';
+      inner.classList.remove('is-fading');
+    }, 280);
+  }, 6000);
+}
+
+// พื้นหลัง Particle อ่อน ๆ ที่ขยับตามเมาส์แบบนุ่มนวล (ไม่รบกวนสายตา)
+function initSubtleParticles() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('bg-particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+  const mouse = { x: w / 2, y: h / 2, active: false };
+
+  const count = 26;
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    r: 1.5 + Math.random() * 2.2
+  }));
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
+  }, { passive: true });
+  window.addEventListener('mouseleave', () => { mouse.active = false; });
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const dotColor = currentTheme === 'swiss'
+      ? 'rgba(17, 17, 17, 0.22)'
+      : currentTheme === 'synapse'
+        ? 'rgba(139, 92, 246, 0.42)'
+        : 'rgba(212, 242, 104, 0.32)';
+
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (mouse.active) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140 && dist > 1) {
+          p.x -= (dx / dist) * 0.45;
+          p.y -= (dy / dist) * 0.45;
+        }
+      }
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = dotColor;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initCharts();
   initCityMap();
+  initSubtleParticles();
+  startHeroTicker();
   applyTheme(localStorage.getItem('pm25_theme') || 'naturalism');
   applyLanguage(localStorage.getItem('pm25_lang') || 'th');
   syncRealTimeAirQuality();

@@ -95,6 +95,17 @@ button, input { font-family: inherit; }
 
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
+/* Subtle Mouse-Reactive Particle Background */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
 /* Theme Effects */
 .noise-overlay {
   display: none;
@@ -487,10 +498,19 @@ body[data-theme="swiss"] .echo-stack { display: block; }
   transition: transform 300ms var(--ease);
 }
 body[data-theme="naturalism"] .hero-focus-card {
+  border-radius: 42px 58px 34px 52px / 38px 44px 48px 34px;
+  padding: 44px 38px;
   background:
     radial-gradient(circle at 75% 20%, rgba(212, 242, 104, 0.2), transparent 50%),
     radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.25), transparent 55%),
     var(--surface);
+}
+body[data-theme="naturalism"] .hero-focus-card .hero-focus-inner {
+  transition: opacity 350ms var(--ease), transform 350ms var(--ease);
+}
+.hero-focus-inner.is-fading {
+  opacity: 0;
+  transform: translateY(8px);
 }
 body[data-theme="swiss"] .hero-focus-card {
   border-radius: 4px;
@@ -508,17 +528,18 @@ body[data-theme="synapse"] .hero-focus-card {
 
 .floating-sticky {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 26px;
+  right: 30px;
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 12px;
   font-weight: 700;
   padding: 6px 14px;
-  border-radius: 10px;
-  transform: rotate(3deg);
-  transition: transform 300ms var(--ease);
+  border-radius: 9999px;
+  transform: rotate(0deg);
+  transition: transform 300ms var(--ease), background-color 300ms var(--ease);
   white-space: nowrap;
+  z-index: 2;
 }
 .hero-focus-card:hover .floating-sticky { transform: rotate(0deg) scale(1.04); }
 body[data-theme="swiss"] .floating-sticky,
