@@ -3,43 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PM 2.5 | มาหลบฝุ่นในใจเราไหม</title>
+  <title>PM 2.5 | แผนที่และคุณภาพอากาศประเทศไทยแบบเรียลไทม์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="noise-overlay" aria-hidden="true"></div>
-
-  <!-- Fixed Glassmorphism Navigation -->
+  <!-- Clean Top Navigation (No Login) -->
   <header class="site-header">
     <nav class="nav-bar" aria-label="เมนูหลัก">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-circle" aria-hidden="true">P</span>
-        <span>PM 2.5</span>
+      <a href="#top" class="nav-logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span>PM 2.5 ประเทศไทย</span>
       </a>
 
       <div class="nav-pill">
-        <a href="#dashboard">กราฟค่าฝุ่น</a>
-        <a href="#dashboard" data-jump-tab="showcase">ภูมิภาค</a>
-        <a href="#dashboard" data-jump-tab="features">สำหรับผู้ใช้งาน</a>
-        <a href="login/index.html">สมัครสมาชิก</a>
+        <a href="#map-section">แผนที่ &amp; รายเขต</a>
+        <a href="#rankings-section">อันดับเมือง</a>
+        <a href="#charts-section">กราฟ 4 วัน</a>
+        <a href="#popular-zones-section">โซนยอดนิยม</a>
+        <a href="#world-section">เมืองต่างประเทศ</a>
       </div>
 
       <div class="nav-right">
-        <a href="#area-search" class="nav-search-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <span>ค้นหา</span>
-        </a>
-        <a href="login/index.html" class="btn-lime">เข้าสู่ระบบ</a>
+        <span id="live-sync-pill" class="live-sync-badge">กำลังซิงค์ข้อมูลสด...</span>
         <button
           type="button"
           id="mobile-menu-btn"
@@ -58,334 +49,272 @@
     </nav>
 
     <div id="mobile-nav" class="mobile-nav hidden" aria-label="เมนูมือถือ">
-      <a href="#dashboard">กราฟค่าฝุ่นวันนี้</a>
-      <a href="login/index.html">เข้าสู่ระบบ / สมัครสมาชิก</a>
+      <a href="#map-section">แผนที่ &amp; รายเขต</a>
+      <a href="#rankings-section">อันดับเมือง (Top 10)</a>
+      <a href="#charts-section">กราฟย้อนหลัง 4 วัน</a>
+      <a href="#popular-zones-section">โซนเมืองยอดนิยม</a>
+      <a href="#world-section">เมืองหลักต่างประเทศ</a>
     </div>
   </header>
 
-  <main>
-    <!-- Two-Column 5:7 Hero Section -->
-    <section id="hero" class="hero-section">
-      <div>
-        <div class="hero-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>PM 2.5 MONITOR • ข้อมูลตัวอย่าง</span>
+  <main id="top" class="page-main">
+    <!-- Top Summary + Search + Popular Zones -->
+    <section class="hero-compact">
+      <div class="hero-top-row">
+        <div>
+          <span class="kicker-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            อัปเดตข้อมูลสดทุก 10 นาที • 64 พื้นที่ทั่วไทย + 8 เมืองต่างประเทศ
+          </span>
+          <h1 class="hero-title">คุณภาพอากาศ &amp; ค่าฝุ่น PM 2.5 ในไทย</h1>
+          <p class="hero-subtitle">
+            เช็กค่าฝุ่น US AQI, PM 2.5, ก๊าซโอโซน (O₃) และสภาพอากาศแบบเรียลไทม์ กดที่ตัวเลขบนแผนที่หรือเลือกเขตที่ต้องการได้เลย
+          </p>
         </div>
 
-        <h1 class="hero-title">
-          PM 2.5<br />
-          <em>มาหลบฝุ่น</em><br />
-          ในใจเราไหม
-        </h1>
-
-        <p class="hero-subtitle">
-          ติดตามค่าฝุ่นละอองขนาดเล็ก PM 2.5 รายชั่วโมง เปรียบเทียบย้อนหลัง 3 วัน
-          พร้อมระบบค้นหาพื้นที่และบันทึกพิกัดแจ้งเตือนสำหรับคุณ
-        </p>
-
-        <div class="hero-actions">
-          <a href="#dashboard" class="btn-stone">ดูกราฟค่าฝุ่น &rarr;</a>
-          <a href="login/index.html" class="btn-outline">เข้าสู่ระบบ / สมัครสมาชิก</a>
-        </div>
-
-        <div class="hero-proof">
-          <div class="avatar-stack" aria-hidden="true">
-            <span class="avatar-chip">กทม</span>
-            <span class="avatar-chip">ชม</span>
-            <span class="avatar-chip">ขก</span>
-            <span class="avatar-chip">ภก</span>
+        <!-- Current Focused Area Summary Card -->
+        <aside class="focus-summary-card" id="focus-summary-card" aria-label="ค่าฝุ่นพื้นที่ที่เลือก">
+          <div class="focus-top">
+            <span id="hero-pm-place" class="focus-place">เขตปทุมวัน (สยาม), กรุงเทพมหานคร</span>
+            <span id="hero-sticky-badge" class="focus-level-badge">กำลังโหลด...</span>
           </div>
-          <p class="proof-text">ครอบคลุม 5 ภูมิภาคหลัก • อัปเดตรายชั่วโมง</p>
+          <div class="focus-numbers">
+            <div class="focus-aqi-box">
+              <span id="hero-aqi-val" class="focus-big-num">108</span>
+              <span class="focus-unit">US AQI</span>
+            </div>
+            <div class="focus-pm-box">
+              <span class="focus-sub-label">PM 2.5</span>
+              <strong id="hero-pm-val" class="focus-sub-val">38.4 µg/m³</strong>
+              <span id="hero-pollutant" class="focus-sub-note">สารมลพิษหลัก: PM 2.5</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Autocomplete Search Bar + Quick Popular Zones -->
+      <div class="search-panel">
+        <div class="search-box-wrap">
+          <label for="area-search" class="search-label">ค้นหาเขต อำเภอ หรือจังหวัด (พิมพ์เพื่อดูรายการแนะนำทันที)</label>
+          <div class="search-input-row">
+            <div class="search-field">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                id="area-search"
+                placeholder="พิมพ์ชื่อพื้นที่ เช่น กรุง, บางนา, ลำลูกกา, เชียงใหม่, พัทยา..."
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="search-dropdown"
+              />
+              <ul id="search-dropdown" class="search-dropdown hidden" role="listbox" aria-label="รายการพื้นที่ที่ตรงกัน"></ul>
+            </div>
+            <button type="button" id="search-btn" class="btn-lime">ค้นหาพื้นที่</button>
+          </div>
+          <p id="search-result-meta" class="search-meta">กำลังเชื่อมต่อข้อมูลสดแบบเรียลไทม์...</p>
+        </div>
+
+        <div class="quick-zones-wrap">
+          <span class="quick-zones-label">พื้นที่ยอดนิยม (กดเพื่อดูทันที):</span>
+          <div id="quick-zones-bar" class="quick-zones-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map + Selected District Detail -->
+    <section id="map-section" class="content-section">
+      <div class="map-layout">
+        <div class="map-frame-box" id="map-frame-box">
+          <div class="map-header-row">
+            <div>
+              <h2 class="section-heading">แผนที่จุดตรวจวัดทั่วไทย (ตัวเลขแสดงค่า US AQI)</h2>
+              <p class="section-sub">เลื่อนลูกกลิ้งเมาส์ในกรอบเพื่อซูมเข้า–ออก หรือกดปุ่มขยายเต็มจอ</p>
+            </div>
+            <div class="map-header-actions">
+              <span id="map-active-badge" class="map-focus-pill">เขตปทุมวัน (108 AQI)</span>
+              <button type="button" id="map-fullscreen-btn" class="btn-outline-sm" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                <span id="fullscreen-btn-text">ขยายเต็มจอ</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="pm25-map"
+            class="pm25-map"
+            role="region"
+            aria-label="แผนที่จุดตรวจวัดคุณภาพอากาศ 64 พื้นที่ทั่วไทย"
+          ></div>
+
+          <!-- Clear 6-Level Legend Bar -->
+          <div class="aqi-legend-bar" aria-label="คำอธิบายระดับสีคุณภาพอากาศ">
+            <div class="legend-item"><span class="legend-swatch" style="background:#4ADE80"></span>0–50 ดี</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#FACC15"></span>51–100 ปานกลาง</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#FB923C"></span>101–150 มีผลกระทบต่อกลุ่มเสี่ยง</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#F87171"></span>151–200 มีผลกระทบต่อทุกคน</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#C084FC"></span>201–300 รุนแรง</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:#E11D48"></span>301+ อันตราย</div>
+          </div>
+        </div>
+
+        <!-- District Detail Card -->
+        <aside class="district-detail-card" aria-label="รายละเอียดเขตที่เลือก">
+          <div class="district-detail-header">
+            <div>
+              <h3 id="detail-district-name" class="district-detail-title">เขตปทุมวัน (สยาม)</h3>
+              <p id="detail-province-name" class="district-detail-province">กรุงเทพมหานคร • 13.7466° N, 100.5347° E</p>
+            </div>
+            <span id="detail-status-pill" class="district-status-pill">กำลังโหลด</span>
+          </div>
+
+          <div class="district-metrics-grid">
+            <div class="district-metric-item">
+              <span class="district-metric-label">ดัชนี US AQI</span>
+              <span id="detail-aqi" class="district-metric-val">108 AQI</span>
+            </div>
+            <div class="district-metric-item">
+              <span class="district-metric-label">ค่าฝุ่น PM 2.5</span>
+              <span id="detail-pm25" class="district-metric-val">38.4 µg/m³</span>
+            </div>
+            <div class="district-metric-item">
+              <span class="district-metric-label">ก๊าซโอโซน (O₃) / PM10</span>
+              <span id="detail-gases" class="district-metric-val">-- / -- µg/m³</span>
+            </div>
+            <div class="district-metric-item">
+              <span class="district-metric-label">อุณหภูมิ / ความชื้น / ลม</span>
+              <span id="detail-weather" class="district-metric-val">32.5°C / 62% / 9.2 km/h</span>
+            </div>
+          </div>
+
+          <p id="detail-env-note" class="district-env-note">
+            สภาพแวดล้อม: ใจกลางเมือง การจราจรหนาแน่น
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Top 10 Real-Time Rankings -->
+    <section id="rankings-section" class="content-section">
+      <div class="rankings-grid">
+        <section class="ranking-card" aria-label="อันดับเมืองที่มีมลพิษสูงสุด">
+          <div class="ranking-header">
+            <div>
+              <h2 class="ranking-title">อันดับเมืองที่มีมลพิษสูงสุด</h2>
+              <p class="ranking-sub">จัดอันดับเมืองที่มีค่า US AQI สูงสุดของไทยแบบเรียลไทม์ (กดเพื่อซูม)</p>
+            </div>
+            <span class="ranking-live-pill">LIVE</span>
+          </div>
+          <div id="ranking-polluted" class="ranking-list" role="list"></div>
+        </section>
+
+        <section class="ranking-card" aria-label="จัดอันดับเมืองที่สะอาดที่สุด">
+          <div class="ranking-header">
+            <div>
+              <h2 class="ranking-title">จัดอันดับเมืองที่สะอาดที่สุด</h2>
+              <p class="ranking-sub">จัดอันดับเมืองที่อากาศสะอาดที่สุดของไทยแบบเรียลไทม์ (กดเพื่อซูม)</p>
+            </div>
+            <span class="ranking-live-pill clean">LIVE</span>
+          </div>
+          <div id="ranking-cleanest" class="ranking-list" role="list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- District Filter & 64-Area Directory -->
+    <section id="directory-section" class="content-section">
+      <div class="directory-header">
+        <div>
+          <h2 class="section-heading">รายการเขต / อำเภอทั่วไทย (<span id="district-count">64</span> พื้นที่)</h2>
+          <p class="section-sub">เลือกภูมิภาคเพื่อกรองดูเฉพาะพื้นที่ หรือคลิกที่การ์ดเพื่อดูรายละเอียดและซูมบนแผนที่</p>
+        </div>
+        <div class="region-pills" role="group" aria-label="กรองตามภูมิภาค">
+          <button type="button" class="region-pill active" data-region="all" aria-pressed="true">ทั้งหมด (64)</button>
+          <button type="button" class="region-pill" data-region="bangkok" aria-pressed="false">กรุงเทพฯ &amp; ปริมณฑล</button>
+          <button type="button" class="region-pill" data-region="central" aria-pressed="false">ภาคกลาง</button>
+          <button type="button" class="region-pill" data-region="chiangmai" aria-pressed="false">ภาคเหนือ</button>
+          <button type="button" class="region-pill" data-region="khonkaen" aria-pressed="false">ภาคอีสาน</button>
+          <button type="button" class="region-pill" data-region="chonburi" aria-pressed="false">ภาคตะวันออก</button>
+          <button type="button" class="region-pill" data-region="phuket" aria-pressed="false">ภาคใต้</button>
         </div>
       </div>
 
-      <div class="hero-arch-wrap">
-        <div class="hero-arch">
-          <span class="floating-sticky" id="hero-sticky-badge">ปานกลาง • สวมหน้ากาก</span>
-          <div class="arch-live-value" id="hero-pm-val">38.4</div>
-          <div class="arch-live-unit font-mono">µg/m³ • PM 2.5 TODAY</div>
-          <div class="arch-live-place" id="hero-pm-place">กรุงเทพมหานคร (เขตปทุมวัน)</div>
+      <div id="district-grid" class="district-grid" role="list" aria-label="รายการเขตตรวจวัด PM 2.5"></div>
+    </section>
 
-          <div class="catalog-label">
-            <div class="catalog-top font-mono">
-              <span>FIG. 1A</span>
-              <span class="status-dot" aria-hidden="true"></span>
-            </div>
-            <div class="catalog-title">ดัชนีฝุ่นรายชั่วโมง</div>
-            <div class="catalog-sub" id="hero-coords">13.7563° N, 100.5018° E</div>
+    <!-- Popular Residential & Tourist Zones (Google Maps Zoom Style) -->
+    <section id="popular-zones-section" class="content-section">
+      <div class="section-header-block">
+        <h2 class="section-heading">จุดตรวจภูมิภาค — โซนเมืองสำคัญ &amp; แหล่งท่องเที่ยว</h2>
+        <p class="section-sub">กดที่โซนใดก็ได้เพื่อซูมแผนที่เข้าไปดูระดับถนน/เมืองของพื้นที่นั้นทันที</p>
+      </div>
+      <div id="popular-zone-cards" class="popular-zone-cards"></div>
+    </section>
+
+    <!-- 4-Day KPI & Charts -->
+    <section id="charts-section" class="content-section">
+      <div class="section-header-block">
+        <h2 class="section-heading">กราฟค่าฝุ่นย้อนหลัง 4 วัน &amp; ค่าเฉลี่ยภูมิภาค</h2>
+        <p class="section-sub">เปรียบเทียบค่า PM 2.5 วันนี้ เมื่อวาน 2 วันก่อน และ 3 วันก่อนของพื้นที่ที่เลือก</p>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box kpi-featured">
+          <span class="kpi-label">ค่าฝุ่นวันนี้ (ล่าสุด)</span>
+          <span id="kpi-today" class="kpi-num">38.4</span><span class="kpi-unit">µg/m³</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">เฉลี่ยเมื่อวาน</span>
+          <span id="kpi-yesterday" class="kpi-num">35.7</span><span class="kpi-unit">µg/m³</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">เฉลี่ย 2 วันก่อน</span>
+          <span id="kpi-2days" class="kpi-num">32.0</span><span class="kpi-unit">µg/m³</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">เฉลี่ย 3 วันก่อน</span>
+          <span id="kpi-3days" class="kpi-num">41.2</span><span class="kpi-unit">µg/m³</span>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>กราฟค่า PM 2.5 ทุก 2 ชั่วโมง</h3>
+          <p class="chart-sub">เปรียบเทียบวันนี้ เมื่อวาน และ 3 วันก่อน (µg/m³)</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="hourlyChart" role="img" aria-label="กราฟเส้นแสดงค่าฝุ่น PM 2.5 ราย 2 ชั่วโมง"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>ค่าเฉลี่ย PM 2.5 หลายภูมิภาค</h3>
+          <p class="chart-sub">เปรียบเทียบค่าเฉลี่ยทั้ง 6 ภูมิภาคในประเทศไทย</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="regionChart" role="img" aria-label="กราฟแท่งเปรียบเทียบค่าฝุ่นแต่ละภูมิภาค"></canvas>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tabbed Main Content ("Folder" Style) -->
-    <section id="dashboard" class="folder-section">
-      <div class="folder-tabs" role="tablist" aria-label="หมวดหมู่ข้อมูล PM 2.5">
-        <button type="button" class="folder-tab active" data-folder="charts" role="tab" aria-selected="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-          </svg>
-          กราฟ &amp; ค่าวันนี้
-        </button>
-        <button type="button" class="folder-tab" data-folder="showcase" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          จุดตรวจวัดภูมิภาค
-        </button>
-        <button type="button" class="folder-tab" data-folder="features" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-          </svg>
-          สำหรับผู้ใช้งาน
-        </button>
+    <!-- International Air Lists -->
+    <section id="world-section" class="content-section">
+      <div class="section-header-block">
+        <h2 class="section-heading">ดัชนีคุณภาพอากาศเมืองหลักต่างประเทศ (Air Lists)</h2>
+        <p class="section-sub">เปรียบเทียบคุณภาพอากาศแบบเรียลไทม์ในเมืองสำคัญทั่วโลก</p>
       </div>
-
-      <div class="folder-body-wrap">
-        <div class="serrated-divider" aria-hidden="true"></div>
-
-        <!-- Panel 1: Charts & KPIs -->
-        <div id="panel-charts" class="folder-panel" role="tabpanel">
-          <div class="kpi-strip">
-            <div class="kpi-box kpi-featured">
-              <span class="kpi-label">ค่าฝุ่นวันนี้ (ล่าสุด • ตัวอย่าง)</span>
-              <span id="kpi-today" class="kpi-num">38.4</span><span class="kpi-unit">µg/m³</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">ค่าฝุ่นเมื่อวาน</span>
-              <span id="kpi-yesterday" class="kpi-num">35.7</span><span class="kpi-unit">µg/m³</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">เมื่อวานก่อน (2 วันก่อน)</span>
-              <span id="kpi-2days" class="kpi-num">32.0</span><span class="kpi-unit">µg/m³</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-label">3 วันก่อน</span>
-              <span id="kpi-3days" class="kpi-num">41.2</span><span class="kpi-unit">µg/m³</span>
-            </div>
-          </div>
-
-          <div class="search-row">
-            <div class="search-input-group">
-              <div class="search-field">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="text" id="area-search" placeholder="ค้นหาเขตหรือจังหวัด เช่น บางเขน, ปทุมวัน, แม่ริม, พัทยา" aria-label="ค้นหาเขตหรือจังหวัด" />
-              </div>
-              <button type="button" id="search-btn" class="btn-lime">ค้นหา</button>
-            </div>
-
-            <div class="region-pills" role="group" aria-label="เลือกจังหวัดหรือภูมิภาค">
-              <button type="button" class="region-pill active" data-region="all" aria-pressed="true">ทุกจังหวัด (37 พื้นที่)</button>
-              <button type="button" class="region-pill" data-region="bangkok" aria-pressed="false">กรุงเทพฯ &amp; ปริมณฑล</button>
-              <button type="button" class="region-pill" data-region="central" aria-pressed="false">ภาคกลาง</button>
-              <button type="button" class="region-pill" data-region="chiangmai" aria-pressed="false">ภาคเหนือ</button>
-              <button type="button" class="region-pill" data-region="khonkaen" aria-pressed="false">ภาคอีสาน</button>
-              <button type="button" class="region-pill" data-region="chonburi" aria-pressed="false">ภาคตะวันออก</button>
-              <button type="button" class="region-pill" data-region="phuket" aria-pressed="false">ภาคใต้</button>
-            </div>
-          </div>
-          <p id="search-result-meta" class="chart-sub">กำลังเชื่อมต่อข้อมูลสดแบบเรียลไทม์ (Open-Meteo Air Quality API)...</p>
-
-          <!-- Compact Framed Map + Selected District Detail Card -->
-          <div class="map-frame-grid">
-            <div class="map-frame-box">
-              <div class="map-header-row">
-                <h3 class="map-title">แผนที่จุดตรวจวัดรายเขต (ประเทศไทย)</h3>
-                <span id="map-active-badge" class="btn-lime" style="font-size: 12px; padding: 6px 14px;">เขตปทุมวัน (38.4 µg/m³)</span>
-              </div>
-              <div
-                id="pm25-map"
-                class="pm25-map"
-                role="region"
-                aria-label="แผนที่จุดตรวจวัดค่าฝุ่น PM 2.5 รายเขตและรายจังหวัด"
-              ></div>
-              <div class="map-caption-bar">
-                <span>เลื่อนลูกกลิ้งเมาส์ในกรอบเพื่อซูมแผนที่ (แยกจากการเลื่อนหน้าเว็บ)</span>
-                <div class="pcd-legend" aria-label="เกณฑ์สี PM 2.5 กรมควบคุมมลพิษ">
-                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#38BDF8"></span>ดีมาก</span>
-                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#34D399"></span>ดี</span>
-                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#FBBF24"></span>ปานกลาง</span>
-                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#F97316"></span>เริ่มมีผลกระทบ</span>
-                  <span class="pcd-legend-item"><span class="pcd-dot" style="background:#EF4444"></span>มีผลกระทบ</span>
-                </div>
-              </div>
-            </div>
-
-            <aside class="district-detail-card" aria-label="รายละเอียดเขตที่เลือก">
-              <div class="district-detail-header">
-                <div>
-                  <h3 id="detail-district-name" class="district-detail-title">เขตปทุมวัน (สยาม)</h3>
-                  <p id="detail-province-name" class="district-detail-province">กรุงเทพมหานคร • 13.7466° N, 100.5347° E</p>
-                </div>
-                <span id="detail-status-pill" class="district-status-pill">เริ่มมีผลกระทบต่อสุขภาพ</span>
-              </div>
-
-              <div class="district-metrics-grid">
-                <div class="district-metric-item">
-                  <span class="district-metric-label">ค่าฝุ่น PM 2.5</span>
-                  <span id="detail-pm25" class="district-metric-val">38.4 µg/m³</span>
-                </div>
-                <div class="district-metric-item">
-                  <span class="district-metric-label">ดัชนี AQI (ไทย)</span>
-                  <span id="detail-aqi" class="district-metric-val">103 AQI</span>
-                </div>
-                <div class="district-metric-item">
-                  <span class="district-metric-label">อุณหภูมิ / ความชื้น</span>
-                  <span id="detail-weather" class="district-metric-val">32.5°C / 62%</span>
-                </div>
-                <div class="district-metric-item">
-                  <span class="district-metric-label">ความเร็วลม</span>
-                  <span id="detail-wind" class="district-metric-val">9.2 km/h</span>
-                </div>
-              </div>
-
-              <p id="detail-env-note" class="district-env-note">
-                สภาพแวดล้อม: จราจรหนาแน่น ใจกลางเมือง (ข้อมูลจำลองสำหรับทดสอบการแสดงผล)
-              </p>
-            </aside>
-          </div>
-
-          <!-- Top 10 Real-Time Rankings (Clean Banking / IQAir Style) -->
-          <div class="rankings-grid">
-            <section class="ranking-card" aria-label="อันดับเมืองที่มีมลพิษสูงสุด">
-              <div class="ranking-header">
-                <div>
-                  <h3 class="ranking-title">อันดับเมืองที่มีมลพิษสูงสุด</h3>
-                  <p class="ranking-sub">จัดอันดับเมืองที่มีค่าฝุ่นมากที่สุดของไทยแบบเรียลไทม์</p>
-                </div>
-                <span class="ranking-live-pill">LIVE</span>
-              </div>
-              <div id="ranking-polluted" class="ranking-list" role="list"></div>
-            </section>
-
-            <section class="ranking-card" aria-label="จัดอันดับเมืองที่สะอาดที่สุด">
-              <div class="ranking-header">
-                <div>
-                  <h3 class="ranking-title">จัดอันดับเมืองที่สะอาดที่สุด</h3>
-                  <p class="ranking-sub">จัดอันดับเมืองที่อากาศสะอาดที่สุดของไทยแบบเรียลไทม์</p>
-                </div>
-                <span class="ranking-live-pill clean">LIVE</span>
-              </div>
-              <div id="ranking-cleanest" class="ranking-list" role="list"></div>
-            </section>
-          </div>
-
-          <!-- District Selector Grid -->
-          <div class="district-filter-bar">
-            <h3 class="map-title">รายละเอียดรายเขต / อำเภอ (<span id="district-count">36</span> พื้นที่)</h3>
-            <span class="chart-sub" style="margin-bottom:0;">คลิกที่เขตเพื่อดูรายละเอียดและโฟกัสบนแผนที่</span>
-          </div>
-          <div id="district-grid" class="district-grid" role="list" aria-label="รายการเขตตรวจวัด PM 2.5"></div>
-
-          <div class="charts-grid">
-            <div class="chart-card">
-              <h3>กราฟค่า PM 2.5 ทุก 2 ชั่วโมง</h3>
-              <p class="chart-sub">เปรียบเทียบวันนี้ เมื่อวาน และ 3 วันก่อน (µg/m³ • ข้อมูลตัวอย่าง)</p>
-              <div class="chart-canvas-wrap">
-                <canvas id="hourlyChart" role="img" aria-label="กราฟเส้นแสดงค่าฝุ่น PM 2.5 ราย 2 ชั่วโมง"></canvas>
-              </div>
-            </div>
-            <div class="chart-card">
-              <h3>ค่าเฉลี่ยหลายภูมิภาค</h3>
-              <p class="chart-sub">เปรียบเทียบค่าเฉลี่ยแต่ละภาค (ข้อมูลตัวอย่าง)</p>
-              <div class="chart-canvas-wrap">
-                <canvas id="regionChart" role="img" aria-label="กราฟแท่งเปรียบเทียบค่าฝุ่นแต่ละภูมิภาค"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 2: Showcase Grid (3:4 Cards with Y-offset) -->
-        <div id="panel-showcase" class="folder-panel hidden" role="tabpanel">
-          <div class="showcase-grid">
-            <article class="showcase-card showcase-bg-1" data-city-card="bangkok" tabindex="0" role="button">
-              <div class="catalog-label" style="top: 20px; bottom: auto;">
-                <div class="catalog-top font-mono"><span>FIG. 2A</span><span class="status-dot"></span></div>
-                <div class="catalog-sub">13.7563° N, 100.5018° E</div>
-              </div>
-              <h3 class="showcase-title">กรุงเทพฯ &amp; ปริมณฑล</h3>
-              <p class="showcase-desc">38.4 µg/m³ • เริ่มมีผลกระทบ (เกณฑ์กรมควบคุมมลพิษ)</p>
-            </article>
-
-            <article class="showcase-card showcase-bg-2 offset-card" data-city-card="chiangmai" tabindex="0" role="button">
-              <div class="catalog-label" style="top: 20px; bottom: auto;">
-                <div class="catalog-top font-mono"><span>FIG. 2B</span><span class="status-dot"></span></div>
-                <div class="catalog-sub">18.7883° N, 98.9853° E</div>
-              </div>
-              <h3 class="showcase-title">ภาคเหนือ (เชียงใหม่)</h3>
-              <p class="showcase-desc">54.2 µg/m³ • เริ่มมีผลกระทบ (ควรสวม N95)</p>
-            </article>
-
-            <article class="showcase-card showcase-bg-3" data-city-card="phuket" tabindex="0" role="button">
-              <div class="catalog-label" style="top: 20px; bottom: auto;">
-                <div class="catalog-top font-mono"><span>FIG. 2C</span><span class="status-dot"></span></div>
-                <div class="catalog-sub">7.8804° N, 98.3923° E</div>
-              </div>
-              <h3 class="showcase-title">ภาคใต้ (ภูเก็ต)</h3>
-              <p class="showcase-desc">16.5 µg/m³ • คุณภาพอากาศดี</p>
-            </article>
-          </div>
-        </div>
-
-        <!-- Panel 3: Sticky Note CTA & Features -->
-        <div id="panel-features" class="folder-panel hidden" role="tabpanel">
-          <div class="sticky-layout">
-            <a href="login/index.html" class="sticky-note-cta">
-              <h3>บันทึกพิกัดบ้านของคุณ<br />รับแจ้งเตือนก่อนใคร</h3>
-              <p>สมัครสมาชิกเพื่อบันทึกที่อยู่และติดตามค่าฝุ่น PM 2.5 ในพื้นที่ที่คุณอยู่เป็นประจำ</p>
-              <div class="sticky-footer">
-                <span>ไปหน้าเข้าสู่ระบบ / สมัครสมาชิก</span>
-                <span>&rarr;</span>
-              </div>
-            </a>
-
-            <div class="feature-list">
-              <div class="feature-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                </svg>
-                <div>
-                  <h4>เช็กค่าฝุ่นวันนี้</h4>
-                  <p>เปรียบเทียบค่า PM 2.5 วันนี้กับเมื่อวาน เมื่อวานก่อน และ 3 วันก่อนได้ทันที</p>
-                </div>
-              </div>
-              <div class="feature-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                </svg>
-                <div>
-                  <h4>การแจ้งเตือน</h4>
-                  <p>เตรียมระบบแจ้งเตือนเมื่อค่าฝุ่นในพื้นที่ที่บันทึกไว้เกินเกณฑ์</p>
-                </div>
-              </div>
-              <div class="feature-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <div>
-                  <h4>พิกัดและสภาพแวดล้อม</h4>
-                  <p>บันทึกที่อยู่และค่าความแม่นยำของตำแหน่งที่ตรวจวัด</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="world-grid" class="world-grid" role="list"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>&copy; 2026 PM 2.5 • มาหลบฝุ่นในใจเราไหม</span>
-    <span>เวอร์ชันแสดงผลตัวอย่าง • ภาษาไทย</span>
+    <span>&copy; 2026 PM 2.5 ประเทศไทย • ข้อมูลเรียลไทม์อัปเดตอัตโนมัติทุก 10 นาที</span>
+    <span>แหล่งข้อมูล: Open-Meteo Air Quality &amp; Weather API</span>
   </footer>
 
   <script src="app.js"></script>
