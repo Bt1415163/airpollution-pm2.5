@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ &amp; สมัครสมาชิก | PM 2.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .auth-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 120px 28px 72px;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .auth-editorial h1 {
+      font-family: 'Newsreader', 'IBM Plex Sans Thai', serif;
+      font-weight: 300;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .auth-editorial h1 em {
+      font-style: italic;
+      color: var(--lime);
+    }
+
+    .auth-editorial p {
+      font-size: 16px;
+      color: var(--fg-muted);
+      margin-bottom: 28px;
+      max-width: 400px;
+    }
+
+    .auth-folder-wrap {
+      position: relative;
+    }
+
+    .auth-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding-left: 16px;
+      margin-bottom: -2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-tab {
+      background: var(--surface-card);
+      color: var(--fg-muted);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 11px 22px;
+      border-radius: 16px 16px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transform: rotate(-1.5deg);
+      transform-origin: bottom center;
+      transition: all 300ms var(--ease-editorial);
+    }
+
+    .auth-tab.active {
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 600;
+      padding: 14px 26px;
+      transform: rotate(0deg);
+      z-index: 3;
+    }
+
+    .auth-card {
+      background-color: var(--surface);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .auth-card-inner {
+      padding: 36px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-form.hidden {
+      display: none;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: var(--fg);
+      font-size: 15px;
+      transition: border-color 300ms var(--ease-editorial);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--lime);
+    }
+
+    .auth-submit {
+      width: 100%;
+      justify-content: center;
+      padding: 14px 24px;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    .auth-feedback {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .auth-feedback.show {
+      display: block;
+      background: rgba(212, 242, 104, 0.12);
+      border: 1px solid rgba(212, 242, 104, 0.4);
+      color: var(--lime);
+    }
+
+    @media (max-width: 900px) {
+      .auth-main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="เมนูหลัก">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-circle" aria-hidden="true">P</span>
+        <span>PM 2.5</span>
+      </a>
+
+      <div class="nav-pill">
+        <a href="../index.html#dashboard">กราฟค่าฝุ่น</a>
+        <a href="../index.html#hero">หน้าแรก</a>
+      </div>
+
+      <div class="nav-right">
+        <a href="../index.html" class="btn-lime">กลับหน้าแรก</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-editorial">
+      <div class="hero-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>ACCOUNT &amp; LOCATION</span>
+      </div>
+      <h1>
+        มาหลบฝุ่น<br />
+        <em>ในใจเราไหม</em>
+      </h1>
+      <p>
+        เข้าสู่ระบบหรือสมัครสมาชิกเพื่อบันทึกพิกัดที่อยู่ของคุณ
+        สำหรับรับการแจ้งเตือนเมื่อค่าฝุ่น PM 2.5 เกินเกณฑ์
+      </p>
+      <a href="../index.html" class="btn-outline">&larr; กลับไปดูกราฟค่าฝุ่น</a>
+    </section>
+
+    <section class="auth-folder-wrap" aria-label="เข้าสู่ระบบและสมัครสมาชิก">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">
+          เข้าสู่ระบบ (Login)
+        </button>
+        <button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">
+          สมัครสมาชิก (Sign Up)
+        </button>
+      </div>
+
+      <div class="auth-card">
+        <div class="serrated-divider" aria-hidden="true"></div>
+        <div class="auth-card-inner">
+          <form id="login-form" class="auth-form">
+            <div class="field-group">
+              <label for="login-email">อีเมล</label>
+              <input type="email" id="login-email" placeholder="name@example.com" required />
+            </div>
+            <div class="field-group">
+              <label for="login-password">รหัสผ่าน</label>
+              <input type="password" id="login-password" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn-lime auth-submit">เข้าสู่ระบบ &rarr;</button>
+          </form>
+
+          <form id="signup-form" class="auth-form hidden">
+            <div class="field-group">
+              <label for="signup-name">ชื่อ-นามสกุล</label>
+              <input type="text" id="signup-name" placeholder="เช่น เสฎฐวุฒิ ใจดี" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-email">อีเมล</label>
+              <input type="email" id="signup-email" placeholder="name@example.com" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-password">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+              <input type="password" id="signup-password" minlength="6" placeholder="••••••••" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-address">ที่อยู่ / พื้นที่ที่ต้องการติดตามค่าฝุ่น</label>
+              <input type="text" id="signup-address" placeholder="เช่น เขตปทุมวัน กรุงเทพมหานคร" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-region">ภูมิภาคหลัก</label>
+              <select id="signup-region">
+                <option value="กรุงเทพฯ และปริมณฑล">กรุงเทพฯ และปริมณฑล</option>
+                <option value="ภาคเหนือ">ภาคเหนือ</option>
+                <option value="ภาคกลาง">ภาคกลาง</option>
+                <option value="ภาคตะวันออกเฉียงเหนือ">ภาคตะวันออกเฉียงเหนือ</option>
+                <option value="ภาคตะวันออก">ภาคตะวันออก</option>
+                <option value="ภาคใต้">ภาคใต้</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-lime auth-submit">สมัครสมาชิก &amp; บันทึกพิกัด &rarr;</button>
+          </form>
+
+          <div id="auth-feedback" class="auth-feedback" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
