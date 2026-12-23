@@ -710,6 +710,49 @@ function initSubtleParticles() {
   draw();
 }
 
+function detectUserLocationOnStart() {
+  if (!navigator.geolocation || typeof DISTRICTS === 'undefined' || !DISTRICTS.length) return;
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const { latitude, longitude } = pos.coords;
+      let nearest = DISTRICTS[0];
+      let bestDist = Infinity;
+      for (const d of DISTRICTS) {
+        const dist = Math.hypot(d.lat - latitude, d.lng - longitude);
+        if (dist < bestDist) {
+          bestDist = dist;
+          nearest = d;
+        }
+      }
+      if (!nearest) return;
+
+      try { localStorage.setItem('lomthai_last_station', nearest.key); } catch (_) {}
+
+      // อัปเดตหน้า PM 2.5 (แผนที่และสรุปหลัก)
+      selectDistrict(nearest.key, true, 12);
+
+      // ซิงค์หน้าพยากรณ์อากาศให้ใช้ตำแหน่งเดียวกัน
+      if (typeof WX_STATE !== 'undefined') {
+        WX_STATE.stationKey = nearest.key;
+        if (typeof loadWeatherForStation === 'function') {
+          loadWeatherForStation(nearest.key);
+        }
+      }
+
+      // ซิงค์หน้ากิจกรรมถ้าเปิดอยู่
+      if (typeof window.refreshActivitiesView === 'function') {
+        window.refreshActivitiesView();
+      }
+    },
+    () => {
+      // กรณีผู้ใช้ไม่อนุญาต GPS หรือเบราว์เซอร์บล็อกตำแหน่งบน HTTP วง LAN
+      // ระบบจะคงสถานีล่าสุดที่เคยเลือกไว้ หรือค่าเริ่มต้นต่อไป
+    },
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 }
+  );
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initCharts();
   initCityMap();
@@ -717,7 +760,15 @@ document.addEventListener('DOMContentLoaded', () => {
   startHeroTicker();
   applyTheme(localStorage.getItem('pm25_theme') || 'naturalism');
   applyLanguage(localStorage.getItem('pm25_lang') || 'th');
+  try {
+    const savedKey = localStorage.getItem('lomthai_last_station');
+    if (savedKey && DISTRICTS.some((d) => d.key === savedKey)) {
+      selectDistrict(savedKey, false);
+      if (typeof WX_STATE !== 'undefined') WX_STATE.stationKey = savedKey;
+    }
+  } catch (_) {}
   syncRealTimeAirQuality();
+  detectUserLocationOnStart();
   setInterval(syncRealTimeAirQuality, 10 * 60 * 1000);
 
   document.querySelectorAll('[data-set-theme]').forEach((btn) => {
