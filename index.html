@@ -36,11 +36,15 @@
         <span data-i18n="brand">LomThai</span>
       </a>
 
-      <div class="nav-pill">
-        <a href="#map-section" data-i18n="nav_map">แผนที่</a>
-        <a href="#rankings-section" data-i18n="nav_rank">อันดับ</a>
-        <a href="#charts-section" data-i18n="nav_chart">กราฟ</a>
-        <a href="#world-section" data-i18n="nav_world">ทั่วโลก</a>
+      <div class="nav-pill" role="tablist" aria-label="Main Sections">
+        <button type="button" class="nav-view-btn active" data-view="air-quality" role="tab" aria-selected="true">คุณภาพอากาศ</button>
+        <button type="button" class="nav-view-btn" data-view="weather" role="tab" aria-selected="false">พยากรณ์อากาศ</button>
+        <button type="button" class="nav-view-btn" data-view="activities" role="tab" aria-selected="false">กิจกรรม</button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#map-section" class="aq-anchor" data-i18n="nav_map">แผนที่</a>
+        <a href="#rankings-section" class="aq-anchor" data-i18n="nav_rank">อันดับ</a>
+        <a href="#charts-section" class="aq-anchor" data-i18n="nav_chart">กราฟ</a>
+        <a href="#world-section" class="aq-anchor" data-i18n="nav_world">ทั่วโลก</a>
       </div>
 
       <div class="nav-right">
@@ -48,6 +52,7 @@
           <button type="button" class="theme-btn active" data-set-theme="naturalism">Naturalism</button>
           <button type="button" class="theme-btn" data-set-theme="swiss">Swiss</button>
           <button type="button" class="theme-btn" data-set-theme="synapse">Synapse</button>
+          <button type="button" class="theme-btn" data-set-theme="serene">Serene</button>
         </div>
         <button type="button" id="lang-toggle-btn" class="lang-btn" aria-label="Toggle Language">TH</button>
         <span id="live-sync-pill" class="live-sync-badge">LIVE</span>
@@ -69,19 +74,26 @@
     </nav>
 
     <div id="mobile-nav" class="mobile-nav hidden">
-      <a href="#map-section" data-i18n="nav_map">แผนที่</a>
-      <a href="#rankings-section" data-i18n="nav_rank">อันดับ</a>
-      <a href="#charts-section" data-i18n="nav_chart">กราฟ</a>
-      <a href="#world-section" data-i18n="nav_world">ทั่วโลก</a>
+      <div class="mobile-view-row mobile-view-row-3">
+        <button type="button" class="nav-view-btn active" data-view="air-quality">คุณภาพอากาศ</button>
+        <button type="button" class="nav-view-btn" data-view="weather">พยากรณ์อากาศ</button>
+        <button type="button" class="nav-view-btn" data-view="activities">กิจกรรม</button>
+      </div>
+      <a href="#map-section" class="aq-anchor" data-i18n="nav_map">แผนที่</a>
+      <a href="#rankings-section" class="aq-anchor" data-i18n="nav_rank">อันดับ</a>
+      <a href="#charts-section" class="aq-anchor" data-i18n="nav_chart">กราฟ</a>
+      <a href="#world-section" class="aq-anchor" data-i18n="nav_world">ทั่วโลก</a>
       <div class="mobile-theme-row">
         <button type="button" class="theme-btn active" data-set-theme="naturalism">Naturalism</button>
         <button type="button" class="theme-btn" data-set-theme="swiss">Swiss</button>
         <button type="button" class="theme-btn" data-set-theme="synapse">Synapse</button>
+        <button type="button" class="theme-btn" data-set-theme="serene">Serene</button>
       </div>
     </div>
   </header>
 
   <main id="top" class="page-main">
+    <div id="view-air-quality" class="app-view">
     <!-- Hero Section (Adapts layout per theme!) -->
     <section class="hero-section">
       <!-- Naturalism & Synapse Hero Content -->
@@ -333,13 +345,310 @@
       <h2 class="section-heading section-gap-sm" data-i18n="world_heading">เมืองหลักต่างประเทศ</h2>
       <div id="world-grid" class="world-grid" role="list"></div>
     </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- Weather Forecast View (Hidden by default)             -->
+    <!-- ===================================================== -->
+    <div id="view-weather" class="app-view hidden" aria-label="พยากรณ์อากาศ">
+      <!-- Severe Weather Alert Banner -->
+      <section id="wx-alert-banner" class="wx-alert-banner hidden" role="alert" aria-live="polite">
+        <div class="wx-alert-icon" id="wx-alert-icon" aria-hidden="true">⚠️</div>
+        <div class="wx-alert-content">
+          <strong id="wx-alert-title">แจ้งเตือนสภาพอากาศรุนแรง</strong>
+          <p id="wx-alert-desc">--</p>
+        </div>
+        <span id="wx-alert-badge" class="wx-alert-badge">รุนแรง</span>
+      </section>
+
+      <!-- Weather Top Controls: Search, GPS, Pin, Units -->
+      <section class="wx-toolbar">
+        <div class="wx-search-wrap">
+          <div class="search-field wx-search-field">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="wx-search-input" placeholder="ค้นหาพื้นที่พยากรณ์ เช่น เชียงใหม่, กรุงเทพ, ภูเก็ต..." autocomplete="off" />
+            <ul id="wx-search-dropdown" class="search-dropdown hidden" role="listbox"></ul>
+          </div>
+          <button type="button" id="wx-geo-btn" class="wx-tool-btn" title="ใช้ตำแหน่งปัจจุบัน">📍 ตำแหน่งปัจจุบัน</button>
+          <button type="button" id="wx-pin-btn" class="wx-tool-btn" title="ปักหมุดพื้นที่นี้">📌 ปักหมุด</button>
+        </div>
+        <div class="wx-unit-controls">
+          <div class="wx-unit-group" role="group" aria-label="หน่วยอุณหภูมิ">
+            <button type="button" class="wx-unit-btn active" data-temp-unit="C">°C</button>
+            <button type="button" class="wx-unit-btn" data-temp-unit="F">°F</button>
+          </div>
+          <div class="wx-unit-group" role="group" aria-label="หน่วยลม">
+            <button type="button" class="wx-unit-btn active" data-wind-unit="kmh">km/h</button>
+            <button type="button" class="wx-unit-btn" data-wind-unit="ms">m/s</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pinned / Saved Locations Strip -->
+      <section id="wx-pinned-bar" class="wx-pinned-bar" aria-label="พื้นที่ที่บันทึกไว้"></section>
+
+      <!-- Current Weather Hero Card -->
+      <section class="wx-hero-card">
+        <div class="wx-hero-main">
+          <div class="wx-hero-left">
+            <div class="wx-station-meta">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="wx-station-name">สถานี: ปทุมวัน (สยาม), กรุงเทพมหานคร</span>
+            </div>
+            <div class="wx-current-row">
+              <span id="wx-current-icon" class="wx-current-icon" aria-hidden="true">🌤️</span>
+              <div>
+                <div class="wx-temp-display">
+                  <span id="wx-current-temp">32</span>
+                  <span id="wx-temp-unit-label" class="wx-temp-unit">°C</span>
+                </div>
+                <div id="wx-condition-text" class="wx-condition-text">มีเมฆบางส่วน</div>
+              </div>
+            </div>
+            <div class="wx-sub-metrics">
+              <span>รู้สึกเหมือน <strong id="wx-feels-like">35°C</strong></span>
+              <span>โอกาสฝน <strong id="wx-rain-prob">25%</strong></span>
+              <span>ลม / กระโชก <strong id="wx-wind-now">9 / 18 km/h</strong></span>
+              <span>ทิศทางลม <strong id="wx-wind-dir"><span id="wx-wind-arrow" class="wx-wind-arrow" aria-hidden="true">↑</span> --</strong></span>
+              <span>ความกดอากาศ <strong id="wx-pressure-now">-- hPa</strong> <em id="wx-pressure-trend" class="wx-pressure-pill">→ ทรงตัว</em></span>
+              <span>ความชื้น / จุดน้ำค้าง <strong id="wx-humidity-dew">62% / 24°C</strong></span>
+              <span>UV Index <strong id="wx-uv-now">7</strong></span>
+            </div>
+          </div>
+
+          <aside class="wx-hero-side">
+            <div class="wx-advice-box">
+              <span class="wx-advice-label">คำแนะนำเชิงบริบท</span>
+              <p id="wx-advice-text">แดดแรงช่วงเที่ยง ควรสวมแว่นกันแดดและทาครีมกันแดดก่อนออกกลางแจ้ง</p>
+            </div>
+            <div class="wx-source-box">
+              <div>แหล่งข้อมูลหลัก (API เดียวกับหน้า PM 2.5): <strong id="wx-source-name">Open-Meteo API</strong></div>
+              <div>โมเดลอ้างอิง: <strong>ECMWF • NOAA GFS • DWD ICON • CAMS</strong></div>
+              <div>ฐานข้อมูลเสริม: <strong>The Weather Channel</strong> (Schema พร้อมเชื่อม Backend)</div>
+              <div id="wx-updated-time">อัปเดตล่าสุด: --:--</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4-Day Comparison Strip (Today vs Yesterday vs 2 Days Ago vs 3 Days Ago) -->
+      <section class="content-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">เปรียบเทียบอากาศ 4 วัน (วันนี้เทียบย้อนหลัง)</h2>
+          <span class="wx-hint-text">ข้อมูลจาก Open-Meteo (past_days=3)</span>
+        </div>
+        <div id="wx-compare-strip" class="kpi-strip wx-compare-strip" role="list"></div>
+      </section>
+
+      <!-- Best Time Windows -->
+      <section class="content-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">หน้าต่างเวลาที่เหมาะสมของวันนี้</h2>
+          <span class="wx-hint-text">วิเคราะห์ร่วมจากอุณหภูมิ โอกาสฝน UV ลม และค่า PM 2.5</span>
+        </div>
+        <div id="wx-windows-grid" class="wx-windows-grid" role="list"></div>
+      </section>
+
+      <!-- Interactive Variable Selector Bar -> Opens Thailand Spatial Map -->
+      <section class="content-section wx-variable-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">ตัวแปรสภาพอากาศและแผนที่ประเทศไทย</h2>
+          <div class="wx-map-controls-right">
+            <button type="button" id="wx-wind-flow-btn" class="wx-tool-btn is-pinned" aria-pressed="true">💨 เส้นลม Windy</button>
+            <div class="wx-map-mode-group" role="group" aria-label="รูปแบบการแสดงแผนที่">
+              <button type="button" class="wx-mode-btn active" data-map-mode="combined">ผสมกัน</button>
+              <button type="button" class="wx-mode-btn" data-map-mode="gradient">ไล่สี</button>
+              <button type="button" class="wx-mode-btn" data-map-mode="numbers">ตัวเลข</button>
+            </div>
+          </div>
+        </div>
+        <div class="wx-variable-bar" role="tablist" aria-label="เลือกตัวแปรแผนที่">
+          <button type="button" class="wx-var-btn active" data-wx-var="temp">🌡️ อุณหภูมิ</button>
+          <button type="button" class="wx-var-btn" data-wx-var="rain">🌧️ ฝน</button>
+          <button type="button" class="wx-var-btn" data-wx-var="wind">💨 ลม</button>
+          <button type="button" class="wx-var-btn" data-wx-var="humidity">💧 ความชื้น / จุดน้ำค้าง</button>
+          <button type="button" class="wx-var-btn" data-wx-var="uv">☀️ UV Index</button>
+        </div>
+
+        <div class="wx-map-card">
+          <div class="wx-map-header">
+            <span id="wx-map-title">แผนที่อุณหภูมิประเทศไทย (°C)</span>
+            <span id="wx-map-legend" class="wx-map-legend"></span>
+          </div>
+          <div class="wx-map-stage">
+            <div id="wx-spatial-map" class="wx-spatial-map" role="region" aria-label="แผนที่อากาศประเทศไทย"></div>
+            <canvas id="wx-wind-canvas" class="wx-wind-canvas" aria-hidden="true"></canvas>
+          </div>
+          <!-- Time Scrubber & Auto Play Bar (Yesterday -> Today -> Tomorrow) -->
+          <div class="wx-scrubber-bar" aria-label="แถบควบคุมเวลาแผนที่">
+            <button type="button" id="wx-play-btn" class="wx-play-btn" aria-pressed="false">▶ เล่น</button>
+            <div class="wx-scrubber-track-wrap">
+              <input type="range" id="wx-time-scrubber" min="-24" max="24" step="1" value="0" aria-label="เลื่อนเวลาตั้งแต่เมื่อวานถึงพรุ่งนี้" />
+              <div class="wx-scrubber-marks">
+                <span>เมื่อวาน (-24 ชม.)</span>
+                <span id="wx-scrubber-label" class="wx-scrubber-current">วันนี้ (ปัจจุบัน)</span>
+                <span>พรุ่งนี้ (+24 ชม.)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast (12-24 hours scrollable strip + chart) -->
+      <section class="content-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">พยากรณ์รายชั่วโมง (24 ชั่วโมง)</h2>
+          <span class="wx-hint-text">เลื่อนดูจังหวะฝน ลมกระโชก และแดด</span>
+        </div>
+        <div class="wx-hourly-strip" id="wx-hourly-strip" role="list"></div>
+        <div class="chart-card wx-chart-card">
+          <h3>แนวโน้มอุณหภูมิ • โอกาสฝน • ลมกระโชก (24 ชม.)</h3>
+          <div class="chart-canvas-wrap">
+            <canvas id="wxHourlyChart" role="img" aria-label="กราฟพยากรณ์อากาศรายชั่วโมง"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daily Forecast (7 days) -->
+      <section class="content-section">
+        <h2 class="section-heading section-gap-sm">พยากรณ์รายวัน (แนวโน้ม 7 วัน)</h2>
+        <div id="wx-daily-list" class="wx-daily-list" role="list"></div>
+      </section>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- Daily Activities Decision View (Hidden by default)    -->
+    <!-- ===================================================== -->
+    <div id="view-activities" class="app-view hidden" aria-label="กิจกรรมและคำแนะนำประจำวัน">
+      <!-- Loading Overlay when switching locations or syncing live data -->
+      <div id="act-loading-overlay" class="act-loading-overlay hidden" role="status" aria-live="polite">
+        <div class="act-loading-card">
+          <div class="act-spinner" aria-hidden="true"></div>
+          <strong id="act-loading-title">กำลังโหลดข้อมูล...</strong>
+          <p id="act-loading-sub">กำลังดึงค่าอากาศและ PM 2.5 ล่าสุดของพื้นที่ที่คุณเลือก</p>
+        </div>
+      </div>
+
+      <section class="hero-section act-hero">
+        <div class="hero-left">
+          <span class="kicker-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="act-kicker">100 หมวดหมู่ • 1,000 การ์ดช่วยตัดสินใจประจำวัน</span>
+          </span>
+          <h1 class="hero-title">
+            <span>กิจกรรม</span>
+            <em class="hero-accent-word">วันนี้</em>
+          </h1>
+          <p class="act-hero-sub">สรุปคำแนะนำแบบเป็นกันเองจากค่า PM 2.5 และสภาพอากาศจริง เลือกพื้นที่ของคุณด้านขวาแล้วแตะการ์ดเพื่อดูเหตุผลและปุ่มลัดดูแผนที่</p>
+        </div>
+        <aside class="act-station-summary" id="act-station-summary" aria-label="สรุปอากาศพื้นที่อ้างอิง">
+          <div class="act-summary-top">
+            <div>
+              <strong id="act-station-label">ปทุมวัน (สยาม)</strong>
+              <span id="act-station-prov" class="act-station-prov">กรุงเทพมหานคร</span>
+            </div>
+            <span id="act-station-badge" class="wx-pressure-pill">กำลังซิงค์...</span>
+          </div>
+          <!-- Location Picker (Any of 64 Thai stations + GPS) -->
+          <div class="act-loc-row">
+            <div class="search-field act-loc-field">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                id="act-loc-input"
+                placeholder="เปลี่ยนพื้นที่ เช่น เชียงใหม่, ภูเก็ต, ขอนแก่น..."
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="act-loc-dropdown"
+              />
+              <ul id="act-loc-dropdown" class="search-dropdown hidden" role="listbox"></ul>
+            </div>
+            <button type="button" id="act-geo-btn" class="wx-tool-btn act-geo-btn" title="ใช้ตำแหน่งปัจจุบัน">📍</button>
+          </div>
+          <div class="act-summary-grid" id="act-summary-grid">
+            <span>PM 2.5 <strong id="act-sum-pm">--</strong></span>
+            <span>อุณหภูมิ <strong id="act-sum-temp">--</strong></span>
+            <span>โอกาสฝน <strong id="act-sum-rain">--</strong></span>
+            <span>ความชื้น <strong id="act-sum-hum">--</strong></span>
+          </div>
+          <div class="act-summary-actions">
+            <button type="button" class="btn-outline-sm" id="act-jump-pm-map">ดูแผนที่ PM 2.5</button>
+            <button type="button" class="btn-outline-sm" id="act-jump-wx-map">ดูแผนที่อากาศ</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Search Bar (Same UX/UI as PM 2.5!) -->
+      <section class="search-section">
+        <div class="search-input-row">
+          <div class="search-field act-search-field">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="act-search-input"
+              placeholder="ค้นหากิจกรรม เช่น ตากผ้า, ล้างรถ, วิ่ง..."
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="act-search-dropdown"
+            />
+            <div class="act-search-filter" role="group" aria-label="กรองตามความเหมาะสมในเวลานี้">
+              <button type="button" class="act-filter-btn active" data-act-fit="all">ทั้งหมด</button>
+              <button type="button" class="act-filter-btn is-good" data-act-fit="suitable">เหมาะ</button>
+              <button type="button" class="act-filter-btn is-bad" data-act-fit="unsuitable">ไม่เหมาะ</button>
+            </div>
+            <ul id="act-search-dropdown" class="search-dropdown hidden" role="listbox"></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="serrated-divider" aria-hidden="true"></div>
+
+      <!-- Best Activity Right Now Spotlight -->
+      <section class="content-section">
+        <div id="act-now-spotlight" class="act-now-spotlight" role="region" aria-label="สิ่งที่เหมาะที่สุดในเวลานี้"></div>
+      </section>
+
+      <!-- Featured 5 Daily Decision Cards -->
+      <section class="content-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">ตัดสินใจด่วนประจำวัน</h2>
+          <span class="wx-hint-text">แตะการ์ดเพื่อขยายดูเหตุผล ตัวเลขเบื้องหลัง และปุ่มลัดดูแผนที่</span>
+        </div>
+        <div id="act-featured-grid" class="act-featured-grid" role="list"></div>
+      </section>
+
+      <!-- Category Browser + Full Catalog -->
+      <section class="content-section">
+        <div class="wx-section-head">
+          <h2 class="section-heading">เลือกดูตามหมวดหมู่ไลฟ์สไตล์</h2>
+          <span id="act-count-label" class="wx-hint-text">แสดงทั้งหมด 1,000 การ์ด</span>
+        </div>
+        <div id="act-category-bar" class="act-category-bar" role="tablist" aria-label="หมวดหมู่กิจกรรม"></div>
+        <div id="act-catalog-grid" class="act-catalog-grid" role="list"></div>
+        <div class="act-load-more-wrap">
+          <button type="button" id="act-load-more-btn" class="btn-primary">โหลดการ์ดเพิ่มเติม</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <span data-i18n="footer_left">&copy; 2026 PM 2.5 Thailand • อัปเดตทุก 10 นาที</span>
-    <span>Open-Meteo Air Quality &amp; Weather API</span>
+    <span>The Weather Channel &amp; Open-Meteo Air Quality &amp; Weather API</span>
   </footer>
 
   <script src="app.js"></script>
+  <script src="weather.js"></script>
+  <script src="activities-data.js"></script>
+  <script src="activities.js"></script>
 </body>
 </html>
